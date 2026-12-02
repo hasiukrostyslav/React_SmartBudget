@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Link } from 'react-router';
 
-import { AUTH_TEXT } from '@/lib/constants/messages';
+import { AUTH_TEXT } from '@/lib/constants/text';
 
 import Copyright from '../ui/atomic/Copyright';
 import Button from '../ui/buttons/Button';
