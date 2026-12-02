@@ -6,6 +6,7 @@
 @import './components.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 500px));
 
 :root {
   --tooltip-bg: #e2e8f0; /* slate-200 */

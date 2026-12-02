@@ -25,34 +25,42 @@ export default function AuthLayout() {
       <section
         className={clsx(
           'bg-navy bg-grid w-1/2 px-10 py-7 xl:px-12 xl:py-9',
-          'hidden flex-col justify-between sm:flex',
+          'landscape-phone:hidden hidden flex-col justify-between sm:flex',
         )}
       >
-        <div className="max-w-30 lg:max-w-36 xl:max-w-42">
-          <Logo type="logo" color="white" className="w-12" />
+        <div className="max-w-26 md:max-w-30 lg:max-w-36 xl:max-w-42">
+          <Logo type="logo" color="white" />
         </div>
         <div className="flex flex-col gap-4">
-          <h1 className="text-on-navy text-3xl font-extrabold lg:text-4xl xl:text-5xl">
+          <h1 className="text-on-navy text-2xl font-extrabold md:text-3xl lg:text-4xl xl:text-5xl">
             Know where every <br /> dollars goes.
           </h1>
-          <p className="text-placeholder text-base lg:text-lg xl:text-xl">
-            Track spending, plan budgets and grow your savings <br /> — all in
-            one calm, simple place.
+          <p className="text-placeholder text-sm md:text-base lg:text-lg xl:text-xl">
+            Track spending, plan budgets and grow your savings — all in one
+            calm, simple place.
           </p>
         </div>
         <div className="relative py-10">
           <img
-            className="w-2/5"
+            className="w-3/5 md:w-1/2 lg:w-2/5"
             src="/auth/balance-card.png"
             alt="Balance card"
           />
           <img
-            className="absolute top-0 right-2/6 z-10 w-2/6"
+            className={clsx(
+              'absolute top-6 right-1/8 z-10 w-2/4',
+              'md:top-6 md:right-1/6 md:w-2/5',
+              'lg:top-0 lg:right-2/6 lg:w-2/6',
+            )}
             src="/auth/budget-card.png"
             alt="Budget card"
           />
           <img
-            className="absolute right-3/10 bottom-0 w-3/8"
+            className={clsx(
+              'absolute right-1/10 bottom-4 w-1/2',
+              'md:right-1/5 md:bottom-2 md:w-2/5',
+              'lg:right-3/10 lg:bottom-0 lg:w-3/8',
+            )}
             src="/auth/transactions-card.png"
             alt="Transaction card"
           />

@@ -2,7 +2,7 @@ import { useTheme } from '@/hooks/useTheme';
 
 interface LogoProps {
   type: 'logo' | 'icon' | 'symbol';
-  color?: 'black' | 'white';
+  color?: 'black' | 'white' | 'blue';
   className?: string;
 }
 const baseURL = '/logo/smartbudget';
