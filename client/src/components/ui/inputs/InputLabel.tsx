@@ -1,25 +1,24 @@
-import { INPUT_CONFIG } from '@/lib/constants/components';
 import clsx from 'clsx';
 
-
+import type { INPUT_STYLES } from '@/lib/constants/styles';
 
 interface InputLabelProps {
   label: string;
   htmlFor?: string;
-  margin?: keyof typeof INPUT_CONFIG.padding;
+  inputSize?: keyof typeof INPUT_STYLES.SIZES;
 }
 
 export default function InputLabel({
   label,
   htmlFor,
-  margin = 'md',
+  inputSize = 'md',
 }: InputLabelProps) {
   return (
     <label
       htmlFor={htmlFor}
       className={clsx(
-        'block text-sm tracking-wider dark:text-slate-200',
-        margin === 'sm' ? 'mb-1' : 'mb-2',
+        'text-heading dark:text-dark-heading block text-sm tracking-wider',
+        inputSize === 'sm' ? 'mb-1' : 'mb-2',
       )}
     >
       {label}

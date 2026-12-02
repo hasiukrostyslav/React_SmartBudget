@@ -10,9 +10,8 @@ import { usePasswordVisibility } from '@/hooks/usePasswordVisibility';
 
 import Button from '../ui/buttons/Button';
 import FormError from '../ui/feedback/FormError';
-import Icon from '../ui/icons/Icon';
 import Input from '../ui/inputs/Input';
-import AuthLink from '../ui/links/AuthLink';
+import InlineLink from '../ui/links/InlineLink';
 
 type FormInputs = z.infer<typeof SignInSchema>;
 
@@ -36,47 +35,54 @@ export default function LoginForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mt-6 flex w-full flex-col gap-2"
+      className="flex w-full flex-col gap-4"
     >
       <Input
-        label="Email address"
+        label="Email"
         {...register('email')}
         placeholder={INPUT_PLACEHOLDER.email}
         disabled={isPending}
         error={errors.email?.message}
-        iconName="email"
+        icon="email"
         autoComplete="email"
       />
-      <Input
-        label="Password"
-        {...register('password')}
-        placeholder={INPUT_PLACEHOLDER.password}
-        disabled={isPending}
-        error={errors.password?.message}
-        iconName="password"
-        autoComplete="current-password"
-        type={isVisible ? 'text' : 'password'}
-        trailingButton={{
-          role: buttonRole,
-          onClick: toggleVisibility,
-        }}
-      />
-      <AuthLink href="/auth/forgot-password" className="mb-3 self-end">
-        Forgot password
-      </AuthLink>
+
+      <div className="relative">
+        <Input
+          label="Password"
+          {...register('password')}
+          placeholder={INPUT_PLACEHOLDER.password}
+          disabled={isPending}
+          error={errors.password?.message}
+          icon="password"
+          autoComplete="current-password"
+          type={isVisible ? 'text' : 'password'}
+          trailingButton={{
+            role: buttonRole,
+            onClick: toggleVisibility,
+          }}
+        />
+
+        <InlineLink
+          href="/auth/forgot-password"
+          className="absolute top-0.5 right-0 self-end"
+        >
+          Forgot password?
+        </InlineLink>
+      </div>
 
       {error && <FormError message={error.message} />}
 
-      <Button size="lg" color="black" type="submit" disabled={isPending}>
-        {!isPending ? (
-          'Sign In'
-        ) : (
-          <span className="flex items-center justify-center gap-2">
-            <Icon size={24} name="loader-circle" className="animate-spin" />
-            Submit
-          </span>
-        )}
-      </Button>
+      <div className="mt-2">
+        <Button
+          type="submit"
+          variant="primary"
+          size="form"
+          isLoading={isPending}
+        >
+          Sign In
+        </Button>
+      </div>
     </form>
   );
 }

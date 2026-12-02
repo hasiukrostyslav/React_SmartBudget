@@ -10,7 +10,6 @@ import { useSignUp } from '@/hooks/useSignUp';
 
 import Button from '../ui/buttons/Button';
 import FormError from '../ui/feedback/FormError';
-import Icon from '../ui/icons/Icon';
 import Input from '../ui/inputs/Input';
 
 type FormInputs = z.infer<typeof SignUpSchema>;
@@ -35,7 +34,7 @@ export default function SignUpForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mt-6 flex w-full flex-col gap-2"
+      className="flex w-full flex-col gap-4"
     >
       <Input
         label="Full name"
@@ -43,16 +42,16 @@ export default function SignUpForm() {
         placeholder={INPUT_PLACEHOLDER.name}
         error={errors.name?.message}
         disabled={isPending}
-        iconName="name"
+        icon="name"
         autoComplete="name"
       />
       <Input
-        label="Email address"
+        label="Email"
         {...register('email')}
         placeholder={INPUT_PLACEHOLDER.email}
         error={errors.email?.message}
         disabled={isPending}
-        iconName="email"
+        icon="email"
         autoComplete="email"
       />
       <Input
@@ -61,7 +60,7 @@ export default function SignUpForm() {
         placeholder={INPUT_PLACEHOLDER.password}
         error={errors.password?.message}
         disabled={isPending}
-        iconName="password"
+        icon="password"
         autoComplete="new-password"
         type={isVisible ? 'text' : 'password'}
         trailingButton={{
@@ -72,22 +71,16 @@ export default function SignUpForm() {
 
       {error && <FormError message={error.message} />}
 
-      <Button
-        size="lg"
-        color="black"
-        type="submit"
-        className="mt-3"
-        disabled={isPending}
-      >
-        {!isPending ? (
-          'Sign Up'
-        ) : (
-          <span className="flex items-center justify-center gap-2">
-            <Icon size={24} name="loader-circle" className="animate-spin" />
-            Submit
-          </span>
-        )}
-      </Button>
+      <div className="mt-2">
+        <Button
+          type="submit"
+          variant="primary"
+          size="form"
+          isLoading={isPending}
+        >
+          Create account
+        </Button>
+      </div>
     </form>
   );
 }

@@ -4,7 +4,8 @@ import clsx from 'clsx';
 
 import type { IconName } from '@/types/types';
 
-import { INPUT_CONFIG } from '@/lib/constants/components';
+import type { ButtonRole } from '@/lib/constants/enums';
+import { INPUT_STYLES } from '@/lib/constants/styles';
 
 import InputButton from './InputButton';
 import InputError from './InputError';
@@ -19,20 +20,18 @@ interface InputProps {
   disabled?: boolean;
   placeholder?: string;
   error?: string;
-  iconName?: IconName;
+  icon?: IconName;
   groupPosition?: 'start' | 'end';
   type?: 'text' | 'number' | 'password';
-  // Off by default. Credential fields pass email, current-password etc. so
-  // password managers can fill them.
   autoComplete?: string;
   step?: number | 'any';
   ref?: React.Ref<HTMLInputElement>;
-  padding?: keyof typeof INPUT_CONFIG.padding;
+  size?: keyof typeof INPUT_STYLES.SIZES;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
   trailingButton?: {
-    role: keyof typeof INPUT_CONFIG.button.roleIcon;
+    role: ButtonRole;
     onClick: () => void;
   };
   rangeButtons?: { onIncrease: () => void; onDecrease: () => void };
@@ -45,13 +44,13 @@ export default function Input({
   disabled,
   placeholder,
   error,
-  iconName,
+  icon,
   groupPosition,
   type = 'text',
   autoComplete = 'off',
   step,
   ref,
-  padding = 'lg',
+  size = 'lg',
   onChange,
   trailingButton,
   rangeButtons,
@@ -61,20 +60,19 @@ export default function Input({
   const inputId = `${name}-${id}`;
   const errorId = `${inputId}-error`;
 
-  const borderColor = INPUT_CONFIG.border;
+  const { SIZES } = INPUT_STYLES;
 
   return (
     <div className={clsx('relative', error ? 'mb-4.5' : '')}>
-      {label && <InputLabel label={label} htmlFor={inputId} margin={padding} />}
+      {label && <InputLabel label={label} htmlFor={inputId} inputSize={size} />}
 
       <div className="relative">
-        {iconName && <InputIcon name={iconName} padding={padding} />}
+        {icon && <InputIcon name={icon} inputSize={size} />}
 
         <input
           {...props}
           ref={ref}
           id={inputId}
-          // Ties the visible error to the field, so it is read with the input.
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           name={name}
@@ -84,30 +82,28 @@ export default function Input({
           value={value}
           onChange={onChange}
           type={type}
-          // min only applies to number inputs; on text it's ignored noise.
           min={type === 'number' ? 0 : undefined}
           step={step}
           className={clsx(
-            'outline-input w-full text-sm tracking-wider',
-            'text-slate-700 dark:text-slate-300 dark:placeholder:text-slate-600',
-            trailingButton ? 'pr-10' : 'pr-3',
-            iconName ? INPUT_CONFIG.icon.padding[padding] : 'pl-3',
-            padding === 'lg' ? 'border-2' : 'border',
-            INPUT_CONFIG.padding[padding],
+            'outline-input text-heading dark:bg-dark-input bg-card w-full border',
+            'border-line-strong dark:border-dark-line dark:text-dark-heading',
+            'hover:border-muted dark:hover:border-dark-line-strong',
+            'placeholder:text-placeholder dark:placeholder:text-dark-placeholder',
+            'aria-invalid:border-danger-text dark:aria-invalid:border-dark-danger-text aria-invalid:border-[1.5px]',
+            'disabled:border-line disabled:bg-subtle disabled:text-placeholder disabled:cursor-not-allowed',
+            'dark:disabled:border-dark-hover dark:disabled:bg-dark-card dark:disabled:text-dark-placeholder',
+            SIZES[size],
+            icon ? 'pr-3.5 pl-10' : 'px-3.5',
+            trailingButton ? 'pr-10' : '',
             groupPosition === 'start' && 'rounded-l-none',
             groupPosition === 'end' && 'rounded-r-none',
-            error
-              ? borderColor.error
-              : disabled
-                ? borderColor.disabled
-                : borderColor.default,
           )}
         />
 
         {((trailingButton && trailingButton.role !== 'clear') ||
           (trailingButton && trailingButton.role === 'clear' && value)) && (
           <InputButton
-            positionPadding={padding}
+            inputSize={size}
             role={trailingButton.role}
             onClick={trailingButton.onClick}
           />

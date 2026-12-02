@@ -32,9 +32,9 @@ export const ERROR_MESSAGES = {
 } as const;
 
 export const INPUT_PLACEHOLDER = {
-  email: 'Please enter your email',
-  password: 'Please enter your password',
-  name: 'Please enter your full name',
+  email: 'you@example.com',
+  password: 'Your password',
+  name: 'Alex Smith',
   search: 'Search',
 } as const;
 

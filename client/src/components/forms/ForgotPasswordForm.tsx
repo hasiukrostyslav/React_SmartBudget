@@ -24,19 +24,18 @@ export default function ForgotPasswordForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-3"
+      className="flex w-full flex-col gap-6"
     >
       <Input
         {...register('email')}
-        label="Email address"
+        label="Email"
         placeholder={INPUT_PLACEHOLDER.email}
         error={errors.email?.message}
-        iconName="email"
+        icon="email"
         autoComplete="email"
       />
-
-      <Button size="lg" color="black" type="submit">
-        Reset Password
+      <Button type="submit" variant="primary" size="form">
+        Send reset link
       </Button>
     </form>
   );

@@ -1,53 +1,85 @@
 import clsx from 'clsx';
 import { Link } from 'react-router';
 
-import { BUTTON_CONFIG } from '@/lib/constants/components';
+import type { IconName } from '@/types/types';
+
+import { BUTTON_STYLES } from '@/lib/constants/styles';
+
+import Icon from '../icons/Icon';
 
 interface ButtonProps {
-  children: React.ReactNode;
-  type?: 'submit' | 'reset' | 'button';
-  className?: string;
-  disabled?: boolean;
-  color: keyof typeof BUTTON_CONFIG.color;
-  size: keyof typeof BUTTON_CONFIG.size;
-  onClick?: () => void;
+  children?: React.ReactNode;
+  variant: keyof typeof BUTTON_STYLES.VARIANTS;
+  size: keyof typeof BUTTON_STYLES.SIZES;
+  type?: 'button' | 'submit' | 'reset';
   href?: string;
+  icon?: IconName;
+  disabled?: boolean;
+  className?: string;
+  isLoading?: boolean;
+  onClick?: () => void;
 }
 
 export default function Button({
   children,
-  type = 'button',
-  className,
-  disabled,
-  color,
+  variant,
   size,
-  onClick,
+  type,
   href,
+  icon,
+  disabled,
+  className,
+  isLoading,
+  onClick,
 }: ButtonProps) {
-  const buttonClassName = clsx(
-    'flex items-center justify-center gap-1 rounded-md border text-slate-100',
-    disabled
-      ? 'border-slate-400 bg-slate-400 dark:border-slate-600 dark:bg-slate-600 dark:text-slate-500'
-      : BUTTON_CONFIG.color[color],
-    BUTTON_CONFIG.size[size],
-    className,
-  );
+  const { VARIANTS, SIZES, ICON_SIZES } = BUTTON_STYLES;
 
   if (href)
     return (
-      <Link className={buttonClassName} to={href}>
-        {children}
+      <Link
+        className={clsx(
+          'flex items-center justify-center gap-2 border',
+          'disabled:cursor-not-allowed',
+          variant === 'primary' ? 'outline-round-md' : 'outline-input',
+          VARIANTS[variant],
+          SIZES[size],
+          className,
+        )}
+        to={href}
+      >
+        <span className="flex items-center justify-center gap-2">
+          {icon && <Icon size={ICON_SIZES[size]} name={icon} />}
+          {children}
+        </span>
       </Link>
     );
 
   return (
     <button
-      className={buttonClassName}
+      className={clsx(
+        'flex items-center justify-center gap-2 border',
+        'disabled:cursor-not-allowed',
+        variant === 'primary' ? 'outline-round-md' : 'outline-input',
+        VARIANTS[variant],
+        SIZES[size],
+        className,
+      )}
       type={type}
       disabled={disabled}
       onClick={onClick}
     >
-      {children}
+      <span className="flex items-center justify-center gap-2">
+        {isLoading && (
+          <Icon
+            size={ICON_SIZES[size]}
+            name={'loader-circle'}
+            className={'animate-spin'}
+          />
+        )}
+
+        {icon && !isLoading && <Icon size={ICON_SIZES[size]} name={icon} />}
+        {!isLoading ? children : 'Savings...'}
+      </span>
     </button>
   );
 }

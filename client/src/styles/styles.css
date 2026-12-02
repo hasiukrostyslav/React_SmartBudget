@@ -1,10 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 @import 'tailwindcss';
+@import './colors.css';
 @import './animations.css';
 @import './components.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 500px));
 
 :root {
   --tooltip-bg: #e2e8f0; /* slate-200 */
@@ -19,7 +21,7 @@
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
 
   & button {
     cursor: pointer;
@@ -51,5 +53,34 @@ input[type='number'] {
     .h-61vh {
       height: 61vh;
     }
+  }
+}
+
+/* Replace Browser autofill */
+@layer base {
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-heading);
+    caret-color: var(--color-heading);
+    box-shadow: 0 0 0 1000px var(--color-card) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill,
+  .dark select:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-dark-heading);
+    caret-color: var(--color-dark-heading);
+    box-shadow: 0 0 0 1000px var(--color-dark-input) inset;
+  }
+
+  /* Firefox */
+  input:autofill {
+    filter: none;
   }
 }

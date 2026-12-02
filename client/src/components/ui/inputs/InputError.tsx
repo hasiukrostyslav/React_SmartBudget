@@ -5,12 +5,11 @@ export default function InputError({
   id?: string;
   message: string | undefined;
 }) {
-  // role="alert" makes screen readers announce the message when it appears.
   return (
     <span
       id={id}
       role="alert"
-      className="absolute -bottom-5 text-xs tracking-wide text-red-500"
+      className="text-danger-text dark:text-dark-danger-text absolute -bottom-5 text-xs"
     >
       {message}
     </span>
