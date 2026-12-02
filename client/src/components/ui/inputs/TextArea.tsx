@@ -12,7 +12,7 @@ interface TextAreaProps {
 export default function TextArea({
   name,
   placeholder,
-  size,
+  size = 'lg',
   ...props
 }: TextAreaProps) {
   const { SIZES } = INPUT_STYLES;
