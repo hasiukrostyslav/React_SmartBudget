@@ -52,3 +52,12 @@ export const OperationType = {
   DELETE: 'delete',
   EDIT: 'edit',
 } as const;
+
+export const BUTTON_ROLE = {
+  clear: 'close',
+  showPassword: 'hide',
+  hidePassword: 'show',
+  increaseValue: 'chevron-up',
+  decreaseValue: 'chevron-down',
+} as const;
+export type ButtonRole = keyof typeof BUTTON_ROLE;

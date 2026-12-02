@@ -43,7 +43,7 @@ export default function LoginForm() {
         placeholder={INPUT_PLACEHOLDER.email}
         disabled={isPending}
         error={errors.email?.message}
-        iconName="email"
+        icon="email"
         autoComplete="email"
       />
 
@@ -54,7 +54,7 @@ export default function LoginForm() {
           placeholder={INPUT_PLACEHOLDER.password}
           disabled={isPending}
           error={errors.password?.message}
-          iconName="password"
+          icon="password"
           autoComplete="current-password"
           type={isVisible ? 'text' : 'password'}
           trailingButton={{

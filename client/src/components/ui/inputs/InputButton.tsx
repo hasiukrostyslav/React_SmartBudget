@@ -1,11 +1,11 @@
 import { clsx } from 'clsx';
 
-import { INPUT_CONFIG } from '@/lib/constants/components';
+import { BUTTON_ROLE, type ButtonRole } from '@/lib/constants/enums';
+import { INPUT_STYLES } from '@/lib/constants/styles';
 
 import Icon from '../icons/Icon';
 
-// Icon-only, so each role gets a spoken name.
-const ROLE_LABEL: Record<keyof typeof INPUT_CONFIG.button.roleIcon, string> = {
+const ROLE_LABEL: Record<ButtonRole, string> = {
   clear: 'Clear',
   showPassword: 'Show password',
   hidePassword: 'Hide password',
@@ -15,8 +15,8 @@ const ROLE_LABEL: Record<keyof typeof INPUT_CONFIG.button.roleIcon, string> = {
 
 interface InputButtonProps {
   onClick: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
-  positionPadding?: keyof typeof INPUT_CONFIG.padding;
-  role: keyof typeof INPUT_CONFIG.button.roleIcon;
+  inputSize: keyof typeof INPUT_STYLES.SIZES;
+  role: ButtonRole;
   inRange?: boolean;
   iconSize?: number;
 }
@@ -24,9 +24,8 @@ interface InputButtonProps {
 export default function InputButton({
   onClick,
   role,
-  positionPadding,
   inRange,
-  iconSize,
+  inputSize,
 }: InputButtonProps) {
   return (
     <button
@@ -34,15 +33,14 @@ export default function InputButton({
       aria-label={ROLE_LABEL[role]}
       className={clsx(
         'outline-round-sm',
-        inRange ? '' : 'absolute right-3',
-        positionPadding && INPUT_CONFIG.button.position[positionPadding],
+        inRange ? '' : 'absolute top-1/2 right-3.5 -translate-y-1/2',
       )}
       onClick={onClick}
     >
       <Icon
-        className="text-slate-500"
-        size={iconSize ?? 16}
-        name={INPUT_CONFIG.button.roleIcon[role]}
+        className="text-placeholder dark:text-dark-placeholder"
+        size={INPUT_STYLES.ICON_SIZES[inputSize]}
+        name={BUTTON_ROLE[role]}
       />
     </button>
   );

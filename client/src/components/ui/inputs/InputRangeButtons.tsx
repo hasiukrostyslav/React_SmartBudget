@@ -17,13 +17,13 @@ export default function InputRangeButtons({
         role="increaseValue"
         onClick={onIncrease}
         inRange
-        iconSize={12}
+        inputSize={'sm'}
       />
       <InputButton
         role="decreaseValue"
         onClick={onDecrease}
         inRange
-        iconSize={12}
+        inputSize={'sm'}
       />
     </div>
   );

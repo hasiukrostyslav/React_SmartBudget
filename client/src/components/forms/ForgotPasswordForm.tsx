@@ -31,7 +31,7 @@ export default function ForgotPasswordForm() {
         label="Email"
         placeholder={INPUT_PLACEHOLDER.email}
         error={errors.email?.message}
-        iconName="email"
+        icon="email"
         autoComplete="email"
       />
       <Button type="submit" variant="primary" size="form">

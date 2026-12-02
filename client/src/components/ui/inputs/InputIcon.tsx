@@ -2,23 +2,26 @@ import { clsx } from 'clsx';
 
 import type { IconName } from '@/types/types';
 
+import { INPUT_STYLES } from '@/lib/constants/styles';
 
 import Icon from '../icons/Icon';
-import { INPUT_CONFIG } from '@/lib/constants/components';
 
 interface InputIconProps {
   name: IconName;
-  padding: keyof typeof INPUT_CONFIG.padding;
+  inputSize: keyof typeof INPUT_STYLES.SIZES;
 }
 
-export default function InputIcon({ name, padding }: InputIconProps) {
+export default function InputIcon({ name, inputSize }: InputIconProps) {
+  const { ICON_SIZES } = INPUT_STYLES;
+
   return (
-    <span className={clsx('absolute', INPUT_CONFIG.icon.position[padding])}>
-      <Icon
-        className="text-slate-400 dark:text-slate-500"
-        size={padding === 'xs' ? 16 : 18}
-        name={name}
-      />
-    </span>
+    <Icon
+      className={clsx(
+        'text-placeholder dark:text-dark-placeholder absolute',
+        'top-1/2 left-3.5 -translate-y-1/2',
+      )}
+      size={ICON_SIZES[inputSize]}
+      name={name}
+    />
   );
 }

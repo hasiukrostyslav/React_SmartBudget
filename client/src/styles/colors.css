@@ -95,6 +95,7 @@
   --color-dark-hover: #16213a; /* Toggles, icon tiles, hover */
   --color-dark-selected: #1e293b; /* Selected theme button */
   --color-dark-line: #2a3852; /* Borders and dividers */
+  --color-dark-line-strong: #3b4a66; /* Input hover, unticked checkbox and radio borders */
   --color-dark-heading: #e6ebf5; /* Main text */
   --color-dark-muted: #93a1b8; /* Secondary text */
   --color-dark-placeholder: #64748b; /* Placeholders, disabled text */

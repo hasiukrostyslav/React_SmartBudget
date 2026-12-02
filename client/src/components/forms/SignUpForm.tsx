@@ -42,7 +42,7 @@ export default function SignUpForm() {
         placeholder={INPUT_PLACEHOLDER.name}
         error={errors.name?.message}
         disabled={isPending}
-        iconName="name"
+        icon="name"
         autoComplete="name"
       />
       <Input
@@ -51,7 +51,7 @@ export default function SignUpForm() {
         placeholder={INPUT_PLACEHOLDER.email}
         error={errors.email?.message}
         disabled={isPending}
-        iconName="email"
+        icon="email"
         autoComplete="email"
       />
       <Input
@@ -60,7 +60,7 @@ export default function SignUpForm() {
         placeholder={INPUT_PLACEHOLDER.password}
         error={errors.password?.message}
         disabled={isPending}
-        iconName="password"
+        icon="password"
         autoComplete="new-password"
         type={isVisible ? 'text' : 'password'}
         trailingButton={{
