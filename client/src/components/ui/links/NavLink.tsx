@@ -26,7 +26,7 @@ export default function NavLink({
           `outline-round-sm flex items-center gap-3 rounded-xl text-base`,
           isActive
             ? 'bg-primary text-white'
-            : 'text-body hover:bg-line dark:text-dark-muted dark:hover:bg-dark-hover dark:hover:text-dark-heading',
+            : 'text-body hover:bg-hover dark:text-dark-muted dark:hover:bg-dark-hover dark:hover:text-dark-heading',
         )
       }
       style={{
