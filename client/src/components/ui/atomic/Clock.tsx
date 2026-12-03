@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function Time() {
+export default function Clock() {
   const [date, setDate] = useState(() => new Date());
 
   useEffect(() => {
@@ -8,23 +8,23 @@ export default function Time() {
     return () => clearInterval(interval);
   }, []);
 
-  const formatDate = new Intl.DateTimeFormat('en-US', {
+  const formattedDate = new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     year: 'numeric',
     month: 'short',
     day: 'numeric',
   }).format(date);
 
-  const formatTime = new Intl.DateTimeFormat('uk', {
+  const formattedTime = new Intl.DateTimeFormat('uk', {
     hour: 'numeric',
     minute: 'numeric',
     second: 'numeric',
   }).format(date);
 
   return (
-    <div className="flex gap-2">
-      <span className="text-sm text-slate-400">{formatDate}</span>
-      <span className="text-sm text-slate-400">{formatTime}</span>
+    <div className="text-dark-placeholder flex gap-2 text-sm">
+      <span>{formattedDate}</span>
+      <span>{formattedTime}</span>
     </div>
   );
 }
