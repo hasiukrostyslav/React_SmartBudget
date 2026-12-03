@@ -2,7 +2,6 @@ import { clsx } from 'clsx';
 import { Link } from 'react-router';
 
 import { AUTH_TEXT } from '@/lib/constants/text';
-import { useTheme } from '@/hooks/useTheme';
 
 import Copyright from '../ui/atomic/Copyright';
 import Button from '../ui/buttons/Button';
@@ -16,7 +15,6 @@ interface AuthFormProps {
 }
 
 export default function AuthFormContainer({ children, type }: AuthFormProps) {
-  const { theme } = useTheme();
   const { header, description, cta } = AUTH_TEXT[type];
 
   return (
@@ -28,7 +26,7 @@ export default function AuthFormContainer({ children, type }: AuthFormProps) {
     >
       <div className="landscape-phone:w-full flex w-full items-center justify-between sm:w-auto sm:self-end">
         <div className="landscape-phone:block max-w-30 sm:hidden">
-          <Logo type="logo" color={theme === 'light' ? 'blue' : 'white'} />
+          <Logo type="logo" />
         </div>
 
         <div className="flex items-center gap-2">
