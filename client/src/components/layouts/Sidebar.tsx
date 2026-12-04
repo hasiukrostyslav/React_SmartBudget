@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import clsx from 'clsx';
 
-import ButtonIcon from '../ui/buttons/ButtonIcon';
+import IconButton from '../ui/buttons/IconButton';
 import AnimatedLogo from '../ui/logos/AnimatedLogo';
 import Navbar from './Navbar';
 
@@ -22,7 +22,7 @@ export default function Sidebar() {
       <AnimatedLogo isCollapsed={isCollapsed} />
       <Navbar isCollapsed={isCollapsed} />
 
-      <ButtonIcon
+      <IconButton
         onClick={() => setIsCollapsed((collapsed) => !collapsed)}
         iconName="chevrons-left"
         size={24}

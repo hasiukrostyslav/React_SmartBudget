@@ -4,7 +4,7 @@ import type { IconName, ItemType } from '@/types/types';
 
 import { MODAL_CONFIG } from '@/lib/constants/components';
 
-import ButtonIcon from '../buttons/ButtonIcon';
+import IconButton from '../buttons/IconButton';
 import Icon from '../icons/Icon';
 
 interface ModalHeaderProps {
@@ -49,7 +49,7 @@ export default function ModalHeader({
           {headerConfig.infoText}
         </p>
       </div>
-      <ButtonIcon
+      <IconButton
         iconName="close"
         size={18}
         shape="square"

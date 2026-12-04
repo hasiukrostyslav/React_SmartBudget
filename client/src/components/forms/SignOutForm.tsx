@@ -1,6 +1,6 @@
 import { useSignOut } from '@/hooks/useSignOut';
 
-import ButtonIcon from '../ui/buttons/ButtonIcon';
+import IconButton from '../ui/buttons/IconButton';
 
 export default function SignOutForm() {
   const { signOut } = useSignOut();
@@ -12,7 +12,7 @@ export default function SignOutForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <ButtonIcon
+      <IconButton
         size={18}
         iconName="log-out"
         label="Sign out"

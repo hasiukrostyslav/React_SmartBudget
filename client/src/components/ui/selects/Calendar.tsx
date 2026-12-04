@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { format, isSameDay, isSameMonth, isToday } from 'date-fns';
 
-import ButtonIcon from '../buttons/ButtonIcon';
+import IconButton from '../buttons/IconButton';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
@@ -25,7 +25,7 @@ export default function Calendar({
   return (
     <div className="p-3">
       <div className="flex items-center justify-between">
-        <ButtonIcon
+        <IconButton
           iconName="chevron-left"
           size={16}
           shape="square"
@@ -35,7 +35,7 @@ export default function Calendar({
           onClick={onPrevMonth}
         />
         <p className="font-bold">{format(cursor, 'LLLL yyyy')}</p>
-        <ButtonIcon
+        <IconButton
           iconName="chevron-right"
           size={16}
           shape="square"

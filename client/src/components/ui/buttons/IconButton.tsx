@@ -5,7 +5,7 @@ import type { IconName } from '@/types/types';
 import Tooltip from '../atomic/Tooltip';
 import Icon from '../icons/Icon';
 
-interface ButtonIconBaseProps {
+interface IconButtonBaseProps {
   iconName: IconName;
   size: number;
   shape: 'round' | 'square';
@@ -20,7 +20,7 @@ interface ButtonIconBaseProps {
 
 // An icon-only button has no text, so it needs an accessible name: the tooltip
 // text when there is one, otherwise an explicit label. The type requires one.
-type ButtonIconProps = ButtonIconBaseProps &
+type ButtonIconProps = IconButtonBaseProps &
   (
     | { tooltipLabel: string; label?: never }
     | { tooltipLabel?: never; label: string }
@@ -35,7 +35,7 @@ const style = {
     'border border-slate-300 dark:border-slate-600 hover:border-slate-400',
 };
 
-export default function ButtonIcon({
+export default function IconButton({
   iconName,
   size,
   shape,

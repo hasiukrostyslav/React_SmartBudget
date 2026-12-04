@@ -6,7 +6,7 @@ import CopyTransactionForm from '@/components/forms/CopyTransactionForm';
 import DeleteForm from '@/components/forms/DeleteForm';
 import TransactionForm from '@/components/forms/TransactionForm';
 
-import ButtonIcon from '../../buttons/ButtonIcon';
+import IconButton from '../../buttons/IconButton';
 import ModalTrigger from '../../modals/ModalTrigger';
 
 interface TransactionActionButtonsProps {
@@ -23,7 +23,7 @@ export default function TransactionActionButtons({
       <div className="flex text-slate-500 dark:text-slate-300">
         <ModalTrigger
           renderTrigger={(open) => (
-            <ButtonIcon
+            <IconButton
               iconName="copy"
               shape="square"
               variant="ghost"
@@ -39,7 +39,7 @@ export default function TransactionActionButtons({
         <ModalTrigger
           modalWidth="lg"
           renderTrigger={(open) => (
-            <ButtonIcon
+            <IconButton
               iconName="edit"
               shape="square"
               variant="ghost"
@@ -55,7 +55,7 @@ export default function TransactionActionButtons({
 
         <ModalTrigger
           renderTrigger={(open) => (
-            <ButtonIcon
+            <IconButton
               iconName="delete"
               shape="square"
               variant="ghost"

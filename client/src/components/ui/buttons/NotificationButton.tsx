@@ -1,8 +1,8 @@
-import ButtonIcon from './ButtonIcon';
+import IconButton from './IconButton';
 
 export default function NotificationButton() {
   return (
-    <ButtonIcon
+    <IconButton
       size={16}
       iconName="message"
       label="Notifications (coming soon)"
