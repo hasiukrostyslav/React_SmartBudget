@@ -50,7 +50,7 @@ export default function ModalHeader({
         </p>
       </div>
       <IconButton
-        iconName="close"
+        icon="close"
         size={18}
         shape="square"
         variant="ghost"

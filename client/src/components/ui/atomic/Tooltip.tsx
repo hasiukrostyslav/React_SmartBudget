@@ -5,21 +5,21 @@ interface TooltipProps {
   children: React.ReactNode;
   label?: string;
   side?: 'top' | 'right' | 'bottom' | 'left';
-  delayDuration?: number;
   container?: HTMLElement | null;
 }
+
+const DELAY_DURATION = 300;
 
 export default function Tooltip({
   children,
   label,
   side = 'top',
-  delayDuration = 500,
   container,
 }: TooltipProps) {
   if (!label) return <>{children}</>;
 
   return (
-    <TooltipPrimitive.Provider delayDuration={delayDuration}>
+    <TooltipPrimitive.Provider delayDuration={DELAY_DURATION}>
       <TooltipPrimitive.Root>
         <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal container={container}>

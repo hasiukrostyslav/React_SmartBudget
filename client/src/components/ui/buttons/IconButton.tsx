@@ -2,68 +2,53 @@ import clsx from 'clsx';
 
 import type { IconName } from '@/types/types';
 
+import { BUTTON_STYLES } from '@/lib/constants/styles';
+
 import Tooltip from '../atomic/Tooltip';
 import Icon from '../icons/Icon';
 
-interface IconButtonBaseProps {
-  iconName: IconName;
-  size: number;
+interface IconButtonProps {
+  icon: IconName;
+  label: string;
   shape: 'round' | 'square';
-  variant: 'solid' | 'ghost' | 'outline' | 'primary';
+  size: keyof typeof BUTTON_STYLES.ICON_SIZES;
+  variant: keyof typeof BUTTON_STYLES.VARIANTS;
   tooltipSide?: 'top' | 'right' | 'bottom' | 'left';
   type?: 'button' | 'submit';
   className?: string;
-  iconClassName?: string;
   disabled?: boolean;
   onClick?: () => void;
 }
 
-// An icon-only button has no text, so it needs an accessible name: the tooltip
-// text when there is one, otherwise an explicit label. The type requires one.
-type ButtonIconProps = IconButtonBaseProps &
-  (
-    | { tooltipLabel: string; label?: never }
-    | { tooltipLabel?: never; label: string }
-  );
-
-const style = {
-  solid: 'bg-blue-200/45 text-slate-500 dark:bg-slate-600 dark:text-slate-400',
-  ghost: 'hover:bg-slate-200 dark:hover:bg-slate-700',
-  primary:
-    'hover:bg-blue-200 dark:hover:bg-blue-900 text-blue-600 dark:text-blue-400',
-  outline:
-    'border border-slate-300 dark:border-slate-600 hover:border-slate-400',
-};
-
 export default function IconButton({
-  iconName,
+  icon,
   size,
-  shape,
+  shape = 'square',
   variant,
-  tooltipLabel,
   label,
   tooltipSide,
   type = 'button',
   className,
-  iconClassName,
   disabled,
   onClick,
-}: ButtonIconProps) {
+}: IconButtonProps) {
+  const { VARIANTS, ICON_SIZES } = BUTTON_STYLES;
+
   return (
-    <Tooltip label={tooltipLabel} side={tooltipSide}>
+    <Tooltip label={label} side={tooltipSide}>
       <button
         type={type}
-        aria-label={tooltipLabel ?? label}
+        aria-label={label}
         disabled={disabled}
         onClick={onClick}
         className={clsx(
-          'outline-input p-1.5 disabled:opacity-50',
-          style[variant],
-          shape === 'round' ? 'rounded-full' : 'rounded-md',
-          className,
+          'flex items-center justify-center border',
+          'outline-input p-2 disabled:cursor-not-allowed',
+          shape === 'round' ? 'rounded-full' : 'rounded-lg',
+          VARIANTS[variant],
         )}
       >
-        <Icon className={iconClassName} name={iconName} size={size} />
+        <Icon className={className} name={icon} size={ICON_SIZES[size]} />
       </button>
     </Tooltip>
   );

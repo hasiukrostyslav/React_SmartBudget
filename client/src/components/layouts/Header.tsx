@@ -15,17 +15,21 @@ export default function Header() {
         'bg-card dark:bg-dark-card border-line-card dark:border-dark-line',
       )}
     >
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <PageHeading />
         <Clock />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <ThemeButton />
-        <div className="flex items-center gap-3">
-          <ChatButton />
-          <NotificationButton />
+        <div className="flex items-center gap-8">
+          <div className="relative flex items-center gap-4">
+            <ChatButton />
+            <NotificationButton />
+            <div className="bg-line-card dark:bg-dark-line absolute -right-4 h-2/3 w-px"></div>
+          </div>
+
+          <UserMenu />
         </div>
-        <UserMenu />
       </div>
     </header>
   );

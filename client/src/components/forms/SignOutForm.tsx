@@ -14,7 +14,7 @@ export default function SignOutForm() {
     <form onSubmit={onSubmit}>
       <IconButton
         size={18}
-        iconName="log-out"
+        icon="log-out"
         label="Sign out"
         shape="square"
         variant="ghost"

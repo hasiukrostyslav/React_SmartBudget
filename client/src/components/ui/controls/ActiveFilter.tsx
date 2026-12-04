@@ -60,7 +60,7 @@ export default function ActiveFilter(props: ActiveFilterProps) {
         </p>
         <div>
           <IconButton
-            iconName="close"
+            icon="close"
             shape="round"
             size={10}
             variant="primary"

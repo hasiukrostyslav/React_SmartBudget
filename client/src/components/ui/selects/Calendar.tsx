@@ -26,7 +26,7 @@ export default function Calendar({
     <div className="p-3">
       <div className="flex items-center justify-between">
         <IconButton
-          iconName="chevron-left"
+          icon="chevron-left"
           size={16}
           shape="square"
           variant="outline"
@@ -36,7 +36,7 @@ export default function Calendar({
         />
         <p className="font-bold">{format(cursor, 'LLLL yyyy')}</p>
         <IconButton
-          iconName="chevron-right"
+          icon="chevron-right"
           size={16}
           shape="square"
           variant="outline"

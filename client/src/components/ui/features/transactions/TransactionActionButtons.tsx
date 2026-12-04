@@ -24,7 +24,7 @@ export default function TransactionActionButtons({
         <ModalTrigger
           renderTrigger={(open) => (
             <IconButton
-              iconName="copy"
+              icon="copy"
               shape="square"
               variant="ghost"
               size={14}
@@ -40,7 +40,7 @@ export default function TransactionActionButtons({
           modalWidth="lg"
           renderTrigger={(open) => (
             <IconButton
-              iconName="edit"
+              icon="edit"
               shape="square"
               variant="ghost"
               size={14}
@@ -56,7 +56,7 @@ export default function TransactionActionButtons({
         <ModalTrigger
           renderTrigger={(open) => (
             <IconButton
-              iconName="delete"
+              icon="delete"
               shape="square"
               variant="ghost"
               size={14}

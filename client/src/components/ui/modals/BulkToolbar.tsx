@@ -57,7 +57,7 @@ export default function BulkToolbar({
         {children}
       </div>
       <IconButton
-        iconName="close"
+        icon="close"
         size={14}
         shape="square"
         variant="ghost"
