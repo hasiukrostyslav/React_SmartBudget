@@ -1,4 +1,5 @@
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
+import clsx from 'clsx';
 
 interface TooltipProps {
   children: React.ReactNode;
@@ -27,15 +28,12 @@ export default function Tooltip({
             sideOffset={6}
             avoidCollisions
             collisionPadding={8}
-            className="max-w-xs rounded-md px-2.5 py-1.5 text-xs font-medium shadow-md"
-            style={{
-              backgroundColor: 'var(--tooltip-bg)',
-              color: 'var(--tooltip-fg)',
-              zIndex: 9999,
-            }}
+            className={clsx(
+              'z-50 rounded-lg px-2 py-1 text-xs font-medium shadow-md',
+              'bg-card-black-start text-card dark:text-card-black-start dark:bg-dark-heading',
+            )}
           >
             {label}
-            <TooltipPrimitive.Arrow style={{ fill: 'var(--tooltip-arrow)' }} />
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>
       </TooltipPrimitive.Root>

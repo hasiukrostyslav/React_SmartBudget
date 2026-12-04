@@ -22,20 +22,21 @@ export default function Sidebar() {
       <AnimatedLogo isCollapsed={isCollapsed} />
       <Navbar isCollapsed={isCollapsed} />
 
-      <IconButton
-        onClick={() => setIsCollapsed((collapsed) => !collapsed)}
-        iconName="chevrons-left"
-        size={24}
-        shape="square"
-        variant="ghost"
-        tooltipLabel={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        tooltipSide="right"
-        className="text-muted hover:bg-hover dark:text-dark-muted dark:hover:bg-dark-hover dark:hover:text-dark-heading mt-auto self-end"
-        iconClassName={clsx(
-          'transform transition-transform duration-500 ease-in-out',
-          isCollapsed ? 'rotate-180' : 'rotate-0',
-        )}
-      />
+      <span className="mt-auto self-end">
+        <IconButton
+          icon="chevrons-left"
+          label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          shape="square"
+          size="form"
+          variant="ghost"
+          tooltipSide="right"
+          onClick={() => setIsCollapsed((collapsed) => !collapsed)}
+          className={clsx(
+            'transform transition-transform duration-500 ease-in-out',
+            isCollapsed ? 'rotate-180' : 'rotate-0',
+          )}
+        />
+      </span>
     </aside>
   );
 }
