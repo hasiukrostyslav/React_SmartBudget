@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import ThemeButton from '@/components/ui/controls/ThemeToggle';
+import ThemeToggle from '@/components/ui/controls/ThemeToggle';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Logo from '@/components/ui/logos/Logo';
 
@@ -11,7 +11,7 @@ export default function NotFound() {
         <Logo type="lg" className="absolute top-2.5 left-6.5 h-10" />
       </Link>
       <ErrorState type="route" page="outer" />
-      <ThemeButton className="absolute right-10 bottom-5" />
+      <ThemeToggle className="absolute right-10 bottom-5" />
     </section>
   );
 }

@@ -6,9 +6,9 @@ import { TRANSACTION_FILTERS } from '@/lib/constants/navigation';
 import { hasActiveFilters } from '@/lib/utils/utils';
 import { useTransactions } from '@/hooks/useTransactions';
 
-import TransactionsCTA from '@/components/ui/features/transactions/TransactionsCTA';
-import TransactionsList from '@/components/ui/features/transactions/TransactionsList';
-import TransactionsToolbar from '@/components/ui/features/transactions/TransactionsToolbar';
+import TransactionsCTA from '@/components/features/transactions/TransactionsCTA';
+import TransactionsList from '@/components/features/transactions/TransactionsList';
+import TransactionsToolbar from '@/components/features/transactions/TransactionsToolbar';
 import EmptyState from '@/components/ui/feedback/EmptyState';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Spinner from '@/components/ui/feedback/Spinner';
