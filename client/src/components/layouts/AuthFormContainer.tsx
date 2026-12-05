@@ -5,6 +5,7 @@ import { AUTH_TEXT } from '@/lib/constants/text';
 
 import Copyright from '../ui/atomic/Copyright';
 import Button from '../ui/buttons/Button';
+import InlineButton from '../ui/buttons/InlineButton';
 import ThemeButton from '../ui/buttons/ThemeButton';
 import Icon from '../ui/icons/Icon';
 import Logo from '../ui/logos/Logo';
@@ -82,12 +83,8 @@ export default function AuthFormContainer({ children, type }: AuthFormProps) {
       <div className="landscape-phone:mt-4 flex flex-col items-center justify-center gap-3 sm:gap-2">
         <Copyright />
         <div className="flex gap-6">
-          <button className="text-muted hover:text-dark-muted outline-round-sm text-xs underline xl:text-sm">
-            Privacy Policy
-          </button>
-          <button className="text-muted hover:text-dark-muted outline-round-sm text-xs underline xl:text-sm">
-            Terms and Conditions
-          </button>
+          <InlineButton label="Privacy Policy" />
+          <InlineButton label="Terms and Conditions" />
         </div>
         <ThemeButton />
       </div>

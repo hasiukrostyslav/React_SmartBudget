@@ -28,9 +28,9 @@ export default function Navbar({ isCollapsed }: NavbarProps) {
       {NAV_LINKS_CONFIG.filter((el) => el.type === 'main').map((el) => (
         <NavLink
           key={el.page}
-          iconName={el.icon}
+          icon={el.icon}
           href={`/${el.page}`}
-          label={el.page.replace(el.page[0], el.page[0].toUpperCase())}
+          label={el.page}
           isCollapsed={isCollapsed}
         />
       ))}
@@ -39,9 +39,9 @@ export default function Navbar({ isCollapsed }: NavbarProps) {
         {NAV_LINKS_CONFIG.filter((el) => el.type === 'setting').map((el) => (
           <NavLink
             key={el.page}
-            iconName={el.icon}
+            icon={el.icon}
             href={`/${el.page}`}
-            label={el.page.replace(el.page[0], el.page[0].toUpperCase())}
+            label={el.page}
             isCollapsed={isCollapsed}
           />
         ))}

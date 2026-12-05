@@ -9,24 +9,24 @@ import Icon from '../icons/Icon';
 interface NavLinkProps {
   href: string;
   label: string;
-  iconName: IconName;
+  icon: IconName;
   isCollapsed: boolean;
 }
 
 export default function NavLink({
   href,
   label,
-  iconName,
+  icon,
   isCollapsed,
 }: NavLinkProps) {
   return (
     <RouterNavLink
       className={({ isActive }) =>
         clsx(
-          `outline-round-sm flex items-center gap-3 rounded-xl text-base`,
+          `outline-round-sm flex items-center gap-3 rounded-xl text-[15px]`,
           isActive
             ? 'bg-primary text-white'
-            : 'text-body hover:bg-hover dark:text-dark-muted dark:hover:bg-dark-hover dark:hover:text-dark-heading',
+            : 'text-body hover:bg-hover dark:text-dark-heading dark:hover:bg-dark-hover dark:hover:text-dark-heading',
         )
       }
       style={{
@@ -38,7 +38,7 @@ export default function NavLink({
     >
       <Tooltip label={isCollapsed ? label : undefined} side="right">
         <span className="shrink-0">
-          <Icon name={iconName} size={24} />
+          <Icon name={icon} size={20} />
         </span>
       </Tooltip>
       <span
@@ -47,7 +47,7 @@ export default function NavLink({
           isCollapsed ? 'translate-x-5 delay-500' : 'translate-x-0',
         )}
       >
-        {label}
+        {label.replace(label[0], label[0].toUpperCase())}
       </span>
     </RouterNavLink>
   );
