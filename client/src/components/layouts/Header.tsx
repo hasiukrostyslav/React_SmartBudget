@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import { useAuth } from '@/hooks/useAuth';
+import { useMenu } from '@/hooks/useMenu';
 
 import Clock from '../ui/atomic/Clock';
 import PageHeading from '../ui/atomic/PageHeading';
@@ -11,6 +12,7 @@ import UserMenu from '../ui/user/UserMenu';
 import UserMenuButton from '../ui/user/UserMenuButton';
 
 export default function Header() {
+  const { menuRef, isMenuOpened, handleToggleOpened } = useMenu();
   const { session } = useAuth();
   const userName = session?.user?.name ?? '';
 
@@ -44,12 +46,16 @@ export default function Header() {
             <div className="bg-line-card dark:bg-dark-line absolute -right-4 h-2/3 w-px"></div>
           </div>
 
-          <div className="relative">
-            <UserMenuButton userName={userName} abbreviation={abbreviation} />
+          <div className="relative" ref={menuRef}>
+            <UserMenuButton
+              onClick={handleToggleOpened}
+              userName={userName}
+              abbreviation={abbreviation}
+            />
             <UserMenu
               userName={userName}
               abbreviation={abbreviation}
-              isMenuExpanded={true}
+              isMenuOpened={isMenuOpened}
             />
           </div>
         </div>

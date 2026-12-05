@@ -12,7 +12,7 @@ import UserAvatar from './UserAvatar';
 interface UserMenuProps {
   userName: string;
   abbreviation: string;
-  isMenuExpanded: boolean;
+  isMenuOpened: boolean;
 }
 
 const NAV_LINKS_CONFIG: {
@@ -28,7 +28,7 @@ const NAV_LINKS_CONFIG: {
 export default function UserMenu({
   userName,
   abbreviation,
-  isMenuExpanded,
+  isMenuOpened,
 }: UserMenuProps) {
   const { signOut } = useSignOut();
 
@@ -38,8 +38,7 @@ export default function UserMenu({
         'absolute right-0 z-50 min-w-max origin-top translate-y-1 p-2.5',
         'border-line-card dark:border-dark-line rounded-[14px] border',
         'bg-card dark:bg-dark-card',
-        'transition-all duration-400 ease-in',
-        isMenuExpanded ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0',
+        isMenuOpened ? 'block' : 'hidden',
       )}
     >
       <div
