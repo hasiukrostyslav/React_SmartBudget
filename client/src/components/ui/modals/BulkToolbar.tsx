@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import SectionWrapper from '@/components/layouts/SectionWrapper';
 
-import ButtonIcon from '../buttons/ButtonIcon';
+import IconButton from '../buttons/IconButton';
 import ToolbarButton from '../buttons/ToolbarButton';
 
 interface BulkToolbarProps {
@@ -56,8 +56,8 @@ export default function BulkToolbar({
         />
         {children}
       </div>
-      <ButtonIcon
-        iconName="close"
+      <IconButton
+        icon="close"
         size={14}
         shape="square"
         variant="ghost"

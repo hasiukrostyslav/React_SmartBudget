@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import { FilterParamsSchema } from '@/lib/schemas/transaction.schema';
 
-import ButtonIcon from '../buttons/ButtonIcon';
+import IconButton from '../buttons/IconButton';
 
 type FilterKey = keyof z.infer<typeof FilterParamsSchema>;
 
@@ -30,7 +30,7 @@ export default function ActiveFilter(props: ActiveFilterProps) {
             {isExpanded ? 'Show less' : `+${filterCount} more`}
           </p>
           <div>
-            <ButtonIcon
+            <IconButton
               iconName={isExpanded ? 'chevron-up' : 'chevron-down'}
               label={isExpanded ? 'Show fewer filters' : 'Show all filters'}
               shape="round"
@@ -59,8 +59,8 @@ export default function ActiveFilter(props: ActiveFilterProps) {
           <span className="font-semibold">{filter.value}</span>
         </p>
         <div>
-          <ButtonIcon
-            iconName="close"
+          <IconButton
+            icon="close"
             shape="round"
             size={10}
             variant="primary"

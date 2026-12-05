@@ -18,7 +18,7 @@ export default function AnimatedLogo({ isCollapsed }: AnimatedLogoProps) {
           exit={{ opacity: 0, scale: 0.9 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
         >
-          <Logo className="h-10" type={isCollapsed ? 'sm' : 'lg'} />
+          <Logo className="h-8" type={isCollapsed ? 'icon' : 'logo'} />
         </motion.div>
       </AnimatePresence>
     </Link>
