@@ -3,8 +3,8 @@ import { Suspense } from 'react';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
 import { Outlet } from 'react-router';
 
-import Header from '@/components/layouts/Header';
-import Sidebar from '@/components/layouts/Sidebar';
+import Header from '@/components/layout/Header';
+import Sidebar from '@/components/layout/Sidebar';
 import RouteErrorBoundary from '@/components/routes/RouteErrorBoundary';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Spinner from '@/components/ui/feedback/Spinner';

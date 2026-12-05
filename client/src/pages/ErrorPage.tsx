@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import ThemeButton from '@/components/ui/buttons/ThemeButton';
+import ThemeButton from '@/components/ui/controls/ThemeToggle';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Logo from '@/components/ui/logos/Logo';
 

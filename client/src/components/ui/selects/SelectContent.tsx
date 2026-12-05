@@ -7,7 +7,7 @@ import { useTheme } from '@/hooks/useTheme';
 
 import EmptySearchResult from '../feedback/EmptySearchResult';
 import Input from '../inputs/Input';
-import PopoverPanel from './PopoverPanel';
+import PopoverPanel from '../overlays/PopoverPanel';
 import SelectItem from './SelectItem';
 
 interface SelectContentProps {
