@@ -2,19 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useModal() {
   const [isOpen, setIsOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const modalRef = useRef<HTMLDialogElement>(null);
 
   // Declared before the effects that call them, and stable across renders.
   const handleOpen = useCallback(() => setIsOpen(true), []);
   const handleClose = useCallback(() => {
-    dialogRef.current?.close();
+    modalRef.current?.close();
     setIsOpen(false);
   }, []);
 
   useEffect(() => {
     if (isOpen) {
-      dialogRef.current?.showModal();
-      dialogRef.current?.focus();
+      modalRef.current?.showModal();
+      modalRef.current?.focus();
     }
   }, [isOpen]);
 
@@ -22,7 +22,7 @@ export function useModal() {
   // attached when it opens and removed when it closes. The keydown listener
   // used to have no dependency array and was re-attached on every render.
   useEffect(() => {
-    const dialog = dialogRef.current;
+    const dialog = modalRef.current;
     if (!isOpen || !dialog) return;
 
     const handleCloseOnKey = (event: KeyboardEvent) => {
@@ -52,5 +52,5 @@ export function useModal() {
     };
   }, [isOpen, handleClose]);
 
-  return { dialogRef, isOpen, handleOpen, handleClose };
+  return { modalRef, isOpen, handleOpen, handleClose };
 }

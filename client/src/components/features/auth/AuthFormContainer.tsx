@@ -2,6 +2,7 @@ import { clsx } from 'clsx';
 import { Link } from 'react-router';
 
 import { AUTH_TEXT } from '@/lib/constants/text';
+import { useModal } from '@/hooks/useModal';
 
 import Button from '@/components/ui/buttons/Button';
 import InlineButton from '@/components/ui/buttons/InlineButton';
@@ -10,12 +11,15 @@ import Icon from '@/components/ui/icons/Icon';
 import Logo from '@/components/ui/logos/Logo';
 import Copyright from '@/components/ui/typography/Copyright';
 
+import LegalModal from '../legal/LegalModal';
+
 interface AuthFormProps {
   children: React.ReactNode;
   type: 'login' | 'register' | 'reset';
 }
 
 export default function AuthFormContainer({ children, type }: AuthFormProps) {
+  const { modalRef, isOpen, handleClose, handleOpen } = useModal();
   const { header, description, cta } = AUTH_TEXT[type];
 
   return (
@@ -83,8 +87,9 @@ export default function AuthFormContainer({ children, type }: AuthFormProps) {
       <div className="landscape-phone:mt-4 flex flex-col items-center justify-center gap-3 sm:gap-2">
         <Copyright />
         <div className="flex gap-6">
-          <InlineButton label="Privacy Policy" />
-          <InlineButton label="Terms and Conditions" />
+          <InlineButton onClick={handleOpen} label="Privacy Policy" />
+          <InlineButton onClick={handleOpen} label="Terms and Conditions" />
+          <LegalModal ref={modalRef} />
         </div>
         <ThemeToggle />
       </div>
