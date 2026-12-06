@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { getHours, getMinutes, setHours, setMinutes } from 'date-fns';
 
 import Icon from '../icons/Icon';

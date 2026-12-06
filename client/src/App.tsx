@@ -3,10 +3,6 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 
-import GuestRoute from './components/routes/GuestRoute';
-import ProtectedRoute from './components/routes/ProtectedRoute';
-import RedirectRoute from './components/routes/RedirectRoute';
-import RouteErrorBoundary from './components/routes/RouteErrorBoundary';
 import { ThemeProvider } from './context';
 import { lazyPage } from './lib/utils/lazyPage';
 import { shouldRetryQuery } from './lib/utils/queryRetry';
@@ -14,6 +10,10 @@ import AuthLayout from './pages/auth/AuthLayout';
 import DashboardLayout from './pages/dashboard/DashboardLayout';
 import ErrorPage from './pages/ErrorPage';
 import NotFound from './pages/NotFound';
+import GuestRoute from './routes/GuestRoute';
+import ProtectedRoute from './routes/ProtectedRoute';
+import RedirectRoute from './routes/RedirectRoute';
+import RouteErrorBoundary from './routes/RouteErrorBoundary';
 
 // Pages load on demand: the login screen doesn't ship the dashboard, and
 // each dashboard page downloads only when it is first visited. lazyPage
@@ -32,7 +32,7 @@ const ProfilePage = lazyPage(() => import('./pages/dashboard/ProfilePage'));
 const SavingsPage = lazyPage(() => import('./pages/dashboard/SavingsPage'));
 const SettingsPage = lazyPage(() => import('./pages/dashboard/SettingsPage'));
 const TransactionsPage = lazyPage(
-  () => import('./pages/dashboard/TransactionPage'),
+  () => import('./pages/dashboard/TransactionsPage'),
 );
 
 const queryClient = new QueryClient({
@@ -104,7 +104,7 @@ export default function App() {
           overflow: 'visible',
         }}
       />
-      {/* <ReactQueryDevtools buttonPosition="top-left" /> */}
+      <ReactQueryDevtools buttonPosition="top-left" />
     </QueryClientProvider>
   );
 }

@@ -1,5 +1,5 @@
-import SignUpForm from '@/components/forms/SignUpForm';
-import AuthFormContainer from '@/components/layouts/AuthFormContainer';
+import AuthFormContainer from '@/components/features/auth/AuthFormContainer';
+import SignUpForm from '@/components/features/auth/SignUpForm';
 
 export default function SignUpPage() {
   return (

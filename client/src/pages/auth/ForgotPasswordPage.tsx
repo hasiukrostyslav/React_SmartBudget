@@ -1,5 +1,5 @@
-import ForgotPasswordForm from '@/components/forms/ForgotPasswordForm';
-import AuthFormContainer from '@/components/layouts/AuthFormContainer';
+import AuthFormContainer from '@/components/features/auth/AuthFormContainer';
+import ForgotPasswordForm from '@/components/features/auth/ForgotPasswordForm';
 
 export default function ForgotPasswordPage() {
   return (

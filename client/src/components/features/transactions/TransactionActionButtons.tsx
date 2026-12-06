@@ -1,0 +1,80 @@
+import type { TransactionItem } from '@/types/types';
+
+import { useDeleteTransaction } from '@/hooks/useTransactionMutations';
+
+import IconButton from '@/components/ui/buttons/IconButton';
+import ModalTrigger from '@/components/ui/overlays/ModalTrigger';
+
+import CopyTransactionForm from './CopyTransactionForm';
+import DeleteForm from './DeleteForm';
+import TransactionForm from './TransactionForm';
+
+interface TransactionActionButtonsProps {
+  item: TransactionItem;
+}
+
+export default function TransactionActionButtons({
+  item,
+}: TransactionActionButtonsProps) {
+  const { mutateAsync: deleteOne, isPending } = useDeleteTransaction();
+
+  return (
+    <>
+      <div className="flex text-slate-500 dark:text-slate-300">
+        <ModalTrigger
+          renderTrigger={(open) => (
+            <IconButton
+              icon="copy"
+              shape="square"
+              variant="ghost"
+              size={14}
+              onClick={open}
+              tooltipLabel="Copy transaction"
+            />
+          )}
+          renderContent={(close) => (
+            <CopyTransactionForm sourceTransaction={item} onClose={close} />
+          )}
+        />
+        <ModalTrigger
+          modalWidth="lg"
+          renderTrigger={(open) => (
+            <IconButton
+              icon="edit"
+              shape="square"
+              variant="ghost"
+              size={14}
+              onClick={open}
+              tooltipLabel="Edit transaction"
+            />
+          )}
+          renderContent={(close) => (
+            <TransactionForm mode="edit" item={item} onClose={close} />
+          )}
+        />
+
+        <ModalTrigger
+          renderTrigger={(open) => (
+            <IconButton
+              icon="delete"
+              shape="square"
+              variant="ghost"
+              size={14}
+              onClick={open}
+              tooltipLabel="Delete transaction"
+            />
+          )}
+          renderContent={(close) => (
+            <DeleteForm
+              onClose={close}
+              itemType="transaction"
+              items={[item]}
+              isSubmitting={isPending}
+              onSubmit={() => deleteOne(item.transactionId)}
+            />
+          )}
+        />
+      </div>
+    </>
+  );
+}

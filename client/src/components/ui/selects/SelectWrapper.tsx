@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface SelectWrapperProps {
   id: string;
   isContentExpanded: boolean;

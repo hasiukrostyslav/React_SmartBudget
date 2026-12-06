@@ -4,8 +4,8 @@ import type { IconName } from '@/types/types';
 
 import { BUTTON_STYLES } from '@/lib/constants/styles';
 
-import Tooltip from '../atomic/Tooltip';
 import Icon from '../icons/Icon';
+import Tooltip from '../overlays/Tooltip';
 
 interface IconButtonProps {
   icon: IconName;
