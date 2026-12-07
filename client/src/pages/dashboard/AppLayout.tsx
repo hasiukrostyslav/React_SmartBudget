@@ -10,7 +10,7 @@ import Sidebar from '@/components/layout/Sidebar';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Spinner from '@/components/ui/feedback/Spinner';
 
-export default function DashboardLayout() {
+export default function AppLayout() {
   return (
     <section className="grid h-dvh grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto]">
       <TooltipProvider>

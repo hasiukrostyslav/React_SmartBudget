@@ -7,7 +7,7 @@ import { ThemeProvider } from './context';
 import { lazyPage } from './lib/utils/lazyPage';
 import { shouldRetryQuery } from './lib/utils/queryRetry';
 import AuthLayout from './pages/auth/AuthLayout';
-import DashboardLayout from './pages/dashboard/DashboardLayout';
+import AppLayout from './pages/dashboard/AppLayout';
 import ErrorPage from './pages/ErrorPage';
 import NotFound from './pages/NotFound';
 import GuestRoute from './routes/GuestRoute';
@@ -72,7 +72,7 @@ export default function App() {
                 path="/"
                 element={
                   <ProtectedRoute>
-                    <DashboardLayout />
+                    <AppLayout />
                   </ProtectedRoute>
                 }
               >
@@ -104,7 +104,7 @@ export default function App() {
           overflow: 'visible',
         }}
       />
-      <ReactQueryDevtools buttonPosition="top-left" />
+      {/* <ReactQueryDevtools buttonPosition="top-left" /> */}
     </QueryClientProvider>
   );
 }
