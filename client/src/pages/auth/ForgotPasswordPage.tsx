@@ -3,7 +3,7 @@ import ForgotPasswordForm from '@/components/features/auth/ForgotPasswordForm';
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthFormContainer type="reset">
+    <AuthFormContainer type="RESET">
       <title>Forgot Password | SmartBudget</title>
 
       <ForgotPasswordForm />

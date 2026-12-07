@@ -15,7 +15,7 @@ import LegalModal from '../legal/LegalModal';
 
 interface AuthFormProps {
   children: React.ReactNode;
-  type: 'login' | 'register' | 'reset';
+  type: keyof typeof AUTH_TEXT;
 }
 
 export default function AuthFormContainer({ children, type }: AuthFormProps) {
@@ -50,7 +50,7 @@ export default function AuthFormContainer({ children, type }: AuthFormProps) {
       </div>
 
       <div className="flex w-full flex-col gap-6 lg:w-2/3">
-        {type === 'reset' && (
+        {type === 'RESET' && (
           <div className="flex flex-col items-start gap-3">
             <Link
               className={clsx(
