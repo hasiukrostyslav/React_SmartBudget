@@ -1,17 +1,32 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
-import ThemeToggle from '@/components/ui/controls/ThemeToggle';
+import Button from '@/components/ui/buttons/Button';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Logo from '@/components/ui/logos/Logo';
 
+const BUTTON_LABEL = {
+  GO_TO_DASHBOARD: 'Go to dashboard',
+  GO_BACK: 'Go Back',
+};
+
 export default function NotFound() {
+  const navigate = useNavigate();
+
   return (
-    <section className="relative flex h-dvh items-center justify-center">
-      <Link to="/dashboard">
-        <Logo type="lg" className="absolute top-2.5 left-6.5 h-10" />
+    <section className="flex h-dvh flex-col items-center p-4">
+      <Link className="outline-round-md self-start" to="/dashboard">
+        <Logo type="logo" className="h-8" />
       </Link>
-      <ErrorState type="route" page="outer" />
-      <ThemeToggle className="absolute right-10 bottom-5" />
+      <div className="flex h-full items-center">
+        <ErrorState type="NOT_FOUND">
+          <Button size="lg" variant="primary" href="/dashboard">
+            {BUTTON_LABEL.GO_TO_DASHBOARD}
+          </Button>
+          <Button size="lg" variant="secondary" onClick={() => navigate(-1)}>
+            {BUTTON_LABEL.GO_BACK}
+          </Button>
+        </ErrorState>
+      </div>
     </section>
   );
 }

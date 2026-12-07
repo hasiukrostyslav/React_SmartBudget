@@ -1,18 +1,34 @@
 import { Link } from 'react-router';
 
-import ThemeToggle from '@/components/ui/controls/ThemeToggle';
+import Button from '@/components/ui/buttons/Button';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Logo from '@/components/ui/logos/Logo';
 
-// Full-page fallback for a crash outside the dashboard content area.
+const BUTTON_LABEL = {
+  TRY_AGAIN: 'Try again',
+  GO_TO_DASHBOARD: 'Go to dashboard',
+};
+
 export default function ErrorPage() {
   return (
-    <section className="relative flex h-dvh items-center justify-center">
-      <Link to="/dashboard">
-        <Logo type="lg" className="absolute top-2.5 left-6.5 h-10" />
+    <section className="flex h-dvh flex-col items-center p-4">
+      <Link className="outline-round-md self-start" to="/dashboard">
+        <Logo type="logo" className="h-8" />
       </Link>
-      <ErrorState type="server" page="outer" withReload />
-      <ThemeToggle className="absolute right-10 bottom-5" />
+      <div className="flex h-full items-center">
+        <ErrorState type="SERVER_ERROR">
+          <Button
+            size="lg"
+            variant="primary"
+            onClick={() => window.location.reload()}
+          >
+            {BUTTON_LABEL.TRY_AGAIN}
+          </Button>
+          <Button size="lg" variant="secondary" href="/dashboard">
+            {BUTTON_LABEL.GO_TO_DASHBOARD}
+          </Button>
+        </ErrorState>
+      </div>
     </section>
   );
 }
