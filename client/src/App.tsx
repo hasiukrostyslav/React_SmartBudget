@@ -6,8 +6,8 @@ import { ToastContainer } from 'react-toastify';
 import { ThemeProvider } from './context';
 import { lazyPage } from './lib/utils/lazyPage';
 import { shouldRetryQuery } from './lib/utils/queryRetry';
+import AppLayout from './pages/app/AppLayout';
 import AuthLayout from './pages/auth/AuthLayout';
-import AppLayout from './pages/dashboard/AppLayout';
 import ErrorPage from './pages/ErrorPage';
 import NotFound from './pages/NotFound';
 import GuestRoute from './routes/GuestRoute';
@@ -23,17 +23,15 @@ const ForgotPasswordPage = lazyPage(
 );
 const LoginPage = lazyPage(() => import('./pages/auth/LoginPage'));
 const SignUpPage = lazyPage(() => import('./pages/auth/SignUpPage'));
-const CardsPage = lazyPage(() => import('./pages/dashboard/CardsPage'));
-const DashboardPage = lazyPage(() => import('./pages/dashboard/DashboardPage'));
-const DepositsPage = lazyPage(() => import('./pages/dashboard/DepositsPage'));
-const LoansPage = lazyPage(() => import('./pages/dashboard/LoansPage'));
-const PaymentsPage = lazyPage(() => import('./pages/dashboard/PaymentsPage'));
-const ProfilePage = lazyPage(() => import('./pages/dashboard/ProfilePage'));
-const SavingsPage = lazyPage(() => import('./pages/dashboard/SavingsPage'));
-const SettingsPage = lazyPage(() => import('./pages/dashboard/SettingsPage'));
-const TransactionsPage = lazyPage(
-  () => import('./pages/dashboard/TransactionsPage'),
-);
+const CardsPage = lazyPage(() => import('./pages/app/CardsPage'));
+const DashboardPage = lazyPage(() => import('./pages/app/DashboardPage'));
+const DepositsPage = lazyPage(() => import('./pages/app/DepositsPage'));
+const LoansPage = lazyPage(() => import('./pages/app/LoansPage'));
+const PaymentsPage = lazyPage(() => import('./pages/app/PaymentsPage'));
+const ProfilePage = lazyPage(() => import('./pages/app/ProfilePage'));
+const SavingsPage = lazyPage(() => import('./pages/app/SavingsPage'));
+const SettingsPage = lazyPage(() => import('./pages/app/SettingsPage'));
+const TransactionsPage = lazyPage(() => import('./pages/app/TransactionsPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
