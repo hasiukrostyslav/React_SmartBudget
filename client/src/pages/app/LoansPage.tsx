@@ -1,0 +1,19 @@
+import { PAGES } from '@/lib/constants/enums';
+import { EMPTY_STATE_TEXT } from '@/lib/constants/text';
+
+import Button from '@/components/ui/buttons/Button';
+import EmptyState from '@/components/ui/feedback/EmptyState';
+import Icon from '@/components/ui/icons/Icon';
+
+export default function LoansPage() {
+  const { header, description, cta } = EMPTY_STATE_TEXT.LOANS;
+
+  return (
+    <EmptyState page={PAGES.LOANS} header={header} description={description}>
+      <Button size="md" variant="primary">
+        <Icon name="plus" size={18} />
+        {cta.primaryLabel}
+      </Button>
+    </EmptyState>
+  );
+}

@@ -15,9 +15,9 @@ export default function SectionWrapper({
     <section
       id={id}
       className={clsx(
-        'rounded-md p-3',
-        'border border-slate-300 bg-slate-100',
-        'dark:border-slate-600 dark:bg-slate-800',
+        'row-span-full flex h-full flex-col items-center justify-center',
+        'bg-card dark:bg-dark-card',
+        'border-line-card dark:border-dark-line rounded-xl border',
         className,
       )}
     >

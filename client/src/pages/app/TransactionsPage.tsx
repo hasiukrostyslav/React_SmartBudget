@@ -1,8 +1,7 @@
-import { ApiError } from '@/services/apiError';
 import { useSearchParams } from 'react-router';
 
-import { EMPTY_STATE_TEXT } from '@/lib/constants/messages';
 import { TRANSACTION_FILTERS } from '@/lib/constants/navigation';
+import { EMPTY_STATE_TEXT } from '@/lib/constants/text';
 import { hasActiveFilters } from '@/lib/utils/utils';
 import { useTransactions } from '@/hooks/useTransactions';
 
@@ -23,12 +22,7 @@ export default function TransactionsPage() {
   const isFilterApplied = hasActiveFilters(params, TRANSACTION_FILTERS);
 
   if (error) {
-    const status = error instanceof ApiError ? error.status : 500;
-    return (
-      <ErrorState
-        type={status === 401 ? 'auth' : status === 404 ? 'route' : 'server'}
-      />
-    );
+    return <ErrorState type="SERVER_ERROR"></ErrorState>;
   }
 
   return (
@@ -46,14 +40,14 @@ export default function TransactionsPage() {
         {!isPending &&
           (transactions.length < 1 ? (
             <EmptyState
-              config={EMPTY_STATE_TEXT.transactions}
+              config={EMPTY_STATE_TEXT.TRANSACTIONS}
               isFilterApplied={isFilterApplied}
               clearFiltersHref="/transactions"
             >
               <TransactionsCTA
                 buttonSize="sm"
                 iconSize={14}
-                configCTA={EMPTY_STATE_TEXT.transactions.cta}
+                configCTA={EMPTY_STATE_TEXT.TRANSACTIONS.cta}
               />
             </EmptyState>
           ) : (

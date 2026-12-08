@@ -1,73 +1,31 @@
 import clsx from 'clsx';
-import { useNavigate } from 'react-router';
 
-import { ERROR_MESSAGES_CONFIG } from '@/lib/constants/components';
-
-import Button from '../buttons/Button';
-import Icon from '../icons/Icon';
+import { ERROR_TEXT } from '@/lib/constants/text';
+import { useTheme } from '@/hooks/useTheme';
 
 interface ErrorProps {
-  type: keyof typeof ERROR_MESSAGES_CONFIG;
-  page?: 'inner' | 'outer';
-  // Offers a full page reload, for failures a re-render can't fix, such as a
-  // page chunk that failed to download.
-  withReload?: boolean;
+  type: keyof typeof ERROR_TEXT;
+  children?: React.ReactNode;
 }
 
-export default function ErrorState({
-  type,
-  page = 'inner',
-  withReload = false,
-}: ErrorProps) {
-  const navigate = useNavigate();
+export default function ErrorState({ type, children }: ErrorProps) {
+  const { theme } = useTheme();
+
+  const { header, description } = ERROR_TEXT[type];
 
   return (
-    <figure
-      className={clsx(
-        'flex flex-col items-center justify-center gap-8',
-        `${page === 'inner' ? 'mt-12' : ''}`,
-      )}
-    >
+    <figure className={clsx('flex flex-col items-center justify-center')}>
       <img
-        className="h-75 w-75"
+        className="h-45"
         alt="Error"
-        src={`/error-${ERROR_MESSAGES_CONFIG[type].code}.png`}
-        width={300}
-        height={300}
+        src={`error/${type}-${theme}.png`}
         loading="eager"
       />
-      <figcaption className="mt-4 text-center">
-        <h2 className="text-3xl leading-snug font-bold tracking-wider">
-          {ERROR_MESSAGES_CONFIG[type].header}
-        </h2>
-        <p className="mt-3 leading-snug font-light">
-          {ERROR_MESSAGES_CONFIG[type].message}
-        </p>
+      <figcaption className="mt-6 mb-7 text-center">
+        <h2 className="mb-4 text-2xl font-bold">{header}</h2>
+        <p className="text-muted dark:text-dark-muted">{description}</p>
       </figcaption>
-      {(page === 'outer' || withReload) && (
-        <div className="flex gap-4">
-          {withReload && (
-            <Button
-              size="lg"
-              color={page === 'outer' ? 'outline' : 'blue'}
-              onClick={() => window.location.reload()}
-            >
-              Reload page
-            </Button>
-          )}
-          {page === 'outer' && (
-            <>
-              <Button size="lg" color="blue" href="/dashboard">
-                Back to Home
-              </Button>
-              <Button size="lg" color="outline" onClick={() => navigate(-1)}>
-                <Icon name="arrow-left" size={18} />
-                Go Back
-              </Button>
-            </>
-          )}
-        </div>
-      )}
+      <div className="flex items-center gap-6">{children}</div>
     </figure>
   );
 }
