@@ -5,7 +5,7 @@ import { useTheme } from '@/hooks/useTheme';
 
 interface ErrorProps {
   type: keyof typeof ERROR_TEXT;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export default function ErrorState({ type, children }: ErrorProps) {
@@ -22,7 +22,7 @@ export default function ErrorState({ type, children }: ErrorProps) {
         loading="eager"
       />
       <figcaption className="mt-6 mb-7 text-center">
-        <h2 className="mb-4 text-3xl font-extrabold">{header}</h2>
+        <h2 className="mb-4 text-2xl font-bold">{header}</h2>
         <p className="text-muted dark:text-dark-muted">{description}</p>
       </figcaption>
       <div className="flex items-center gap-6">{children}</div>

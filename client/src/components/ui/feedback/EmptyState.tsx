@@ -3,6 +3,8 @@ import clsx from 'clsx';
 import type { EMPTY_STATE_TEXT } from '@/lib/constants/text';
 import { useTheme } from '@/hooks/useTheme';
 
+import SectionWrapper from '@/components/layout/SectionWrapper';
+
 interface EmptyStateProps {
   page: keyof typeof EMPTY_STATE_TEXT;
   header: string;
@@ -19,13 +21,7 @@ export default function EmptyState({
   const { theme } = useTheme();
 
   return (
-    <section
-      className={clsx(
-        'row-span-full flex h-full flex-col items-center justify-center',
-        'bg-card dark:bg-dark-card',
-        'border-line-card dark:border-dark-line rounded-xl border',
-      )}
-    >
+    <SectionWrapper>
       <figure className={clsx('flex flex-col items-center justify-center')}>
         <img
           className="h-42"
@@ -39,6 +35,6 @@ export default function EmptyState({
         </figcaption>
         <div className="flex items-center gap-6">{children}</div>
       </figure>
-    </section>
+    </SectionWrapper>
   );
 }

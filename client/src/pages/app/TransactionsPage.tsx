@@ -1,4 +1,3 @@
-import { ApiError } from '@/services/apiError';
 import { useSearchParams } from 'react-router';
 
 import { TRANSACTION_FILTERS } from '@/lib/constants/navigation';
@@ -23,12 +22,7 @@ export default function TransactionsPage() {
   const isFilterApplied = hasActiveFilters(params, TRANSACTION_FILTERS);
 
   if (error) {
-    const status = error instanceof ApiError ? error.status : 500;
-    return (
-      <ErrorState
-        type={status === 401 ? 'auth' : status === 404 ? 'route' : 'server'}
-      />
-    );
+    return <ErrorState type="SERVER_ERROR"></ErrorState>;
   }
 
   return (
@@ -53,7 +47,7 @@ export default function TransactionsPage() {
               <TransactionsCTA
                 buttonSize="sm"
                 iconSize={14}
-                configCTA={EMPTY_STATE_TEXT.transactions.cta}
+                configCTA={EMPTY_STATE_TEXT.TRANSACTIONS.cta}
               />
             </EmptyState>
           ) : (
