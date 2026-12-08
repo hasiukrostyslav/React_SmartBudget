@@ -29,7 +29,7 @@ export default function Header() {
   return (
     <header
       className={clsx(
-        'col-start-2 flex items-center justify-between border-b px-8 py-3',
+        'col-start-2 flex items-center justify-between border-b px-6 py-3',
         'bg-card dark:bg-dark-card border-line-card dark:border-dark-line',
       )}
     >
