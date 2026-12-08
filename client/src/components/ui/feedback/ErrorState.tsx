@@ -16,7 +16,7 @@ export default function ErrorState({ type, children }: ErrorProps) {
   return (
     <figure className={clsx('flex flex-col items-center justify-center')}>
       <img
-        className="h-45"
+        className="h-42"
         alt="Error"
         src={`error/${type}-${theme}.png`}
         loading="eager"

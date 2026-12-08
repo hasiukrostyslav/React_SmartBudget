@@ -19,6 +19,8 @@ export default function SidebarNavLink({
   icon,
   isCollapsed,
 }: SidebarNavLinkProps) {
+  const upperCaseLabel = label.replace(label[0], label[0].toUpperCase());
+
   return (
     <NavLink
       className={({ isActive }) =>
@@ -36,7 +38,7 @@ export default function SidebarNavLink({
       to={href}
       end
     >
-      <Tooltip label={isCollapsed ? label : undefined} side="right">
+      <Tooltip label={isCollapsed ? upperCaseLabel : undefined} side="right">
         <span className="shrink-0">
           <Icon name={icon} size={20} />
         </span>
@@ -47,7 +49,7 @@ export default function SidebarNavLink({
           isCollapsed ? 'translate-x-5 delay-500' : 'translate-x-0',
         )}
       >
-        {label.replace(label[0], label[0].toUpperCase())}
+        {upperCaseLabel}
       </span>
     </NavLink>
   );
