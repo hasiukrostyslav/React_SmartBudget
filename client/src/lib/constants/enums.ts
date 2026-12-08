@@ -61,3 +61,13 @@ export const BUTTON_ROLE = {
   decreaseValue: 'chevron-down',
 } as const;
 export type ButtonRole = keyof typeof BUTTON_ROLE;
+
+export const PAGES = {
+  DASHBOARD: 'DASHBOARD',
+  TRANSACTIONS: 'TRANSACTIONS',
+  PAYMENTS: 'PAYMENTS',
+  CARDS: 'CARDS',
+  SAVINGS: 'SAVINGS',
+  LOANS: 'LOANS',
+  DEPOSITS: 'DEPOSITS',
+} as const;

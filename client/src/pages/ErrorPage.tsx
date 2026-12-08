@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 
+import { METADATA_TEXT } from '@/lib/constants/text';
+
 import Button from '@/components/ui/buttons/Button';
 import ErrorState from '@/components/ui/feedback/ErrorState';
 import Logo from '@/components/ui/logos/Logo';
@@ -12,7 +14,8 @@ const BUTTON_LABEL = {
 export default function ErrorPage() {
   return (
     <section className="flex h-dvh flex-col items-center p-4">
-      <Link className="outline-round-md self-start" to="/dashboard">
+      <title>{METADATA_TEXT.ERROR}</title>
+      <Link className="outline-round-sm self-start" to="/dashboard">
         <Logo type="logo" className="h-8" />
       </Link>
       <div className="flex h-full items-center">

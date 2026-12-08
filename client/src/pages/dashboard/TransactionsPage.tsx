@@ -1,8 +1,8 @@
 import { ApiError } from '@/services/apiError';
 import { useSearchParams } from 'react-router';
 
-import { EMPTY_STATE_TEXT } from '@/lib/constants/messages';
 import { TRANSACTION_FILTERS } from '@/lib/constants/navigation';
+import { EMPTY_STATE_TEXT } from '@/lib/constants/text';
 import { hasActiveFilters } from '@/lib/utils/utils';
 import { useTransactions } from '@/hooks/useTransactions';
 
@@ -46,7 +46,7 @@ export default function TransactionsPage() {
         {!isPending &&
           (transactions.length < 1 ? (
             <EmptyState
-              config={EMPTY_STATE_TEXT.transactions}
+              config={EMPTY_STATE_TEXT.TRANSACTIONS}
               isFilterApplied={isFilterApplied}
               clearFiltersHref="/transactions"
             >

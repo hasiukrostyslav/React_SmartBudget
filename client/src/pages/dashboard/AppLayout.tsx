@@ -16,10 +16,8 @@ export default function AppLayout() {
       <TooltipProvider>
         <Sidebar />
         <Header />
-        <section className="relative min-h-0 overflow-y-auto px-6 py-4">
-          <RouteErrorBoundary
-            fallback={<ErrorState type="server" withReload />}
-          >
+        <section className="relative min-h-0 overflow-y-auto px-7 py-6">
+          <RouteErrorBoundary fallback={<ErrorState type="SERVER_ERROR" />}>
             <Suspense fallback={<Spinner />}>
               <Outlet />
             </Suspense>
