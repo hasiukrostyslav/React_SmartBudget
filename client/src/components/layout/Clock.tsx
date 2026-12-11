@@ -22,7 +22,7 @@ export default function Clock() {
   }).format(date);
 
   return (
-    <div className="text-dark-placeholder flex gap-2 text-sm">
+    <div className="text-dark-placeholder hidden gap-2 text-sm sm:flex">
       <span>{formattedDate}</span>
       <span>{formattedTime}</span>
     </div>

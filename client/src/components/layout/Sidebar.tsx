@@ -12,7 +12,7 @@ export default function Sidebar() {
   return (
     <aside
       className={clsx(
-        'relative row-span-full flex flex-col overflow-hidden border-r p-4',
+        'relative row-span-full hidden flex-col overflow-hidden border-r p-4 sm:flex',
         'border-line-card dark:border-dark-line',
         'bg-card dark:bg-dark-card',
         'transition-[width] duration-1000 ease-in-out',

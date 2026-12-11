@@ -10,7 +10,7 @@ export default function CardsPage() {
 
   return (
     <EmptyState page={PAGES.CARDS} header={header} description={description}>
-      <Button size="md" variant="primary">
+      <Button size="cta" variant="primary">
         <Icon name="plus" size={18} />
         {cta.primaryLabel}
       </Button>

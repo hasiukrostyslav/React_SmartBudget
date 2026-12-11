@@ -10,7 +10,7 @@ export default function LoansPage() {
 
   return (
     <EmptyState page={PAGES.LOANS} header={header} description={description}>
-      <Button size="md" variant="primary">
+      <Button size="cta" variant="primary">
         <Icon name="plus" size={18} />
         {cta.primaryLabel}
       </Button>

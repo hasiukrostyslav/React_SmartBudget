@@ -6,6 +6,7 @@ import { useMenu } from '@/hooks/useMenu';
 import UserMenu from '../features/user/UserMenu';
 import UserMenuButton from '../features/user/UserMenuButton';
 import ChatButton from '../ui/buttons/ChatButton';
+import IconButton from '../ui/buttons/IconButton';
 import NotificationButton from '../ui/buttons/NotificationButton';
 import ThemeToggle from '../ui/controls/ThemeToggle';
 import Clock from './Clock';
@@ -29,21 +30,31 @@ export default function Header() {
   return (
     <header
       className={clsx(
-        'col-start-2 flex items-center justify-between border-b px-6 py-3',
+        'flex items-center justify-between border-b px-6 py-3 sm:col-start-2',
         'bg-card dark:bg-dark-card border-line-card dark:border-dark-line',
       )}
     >
       <div className="flex items-center gap-4">
+        <IconButton
+          icon="menu"
+          label="Navigation menu"
+          shape="square"
+          size="sm"
+          variant="secondary"
+          className="block sm:hidden"
+        />
         <PageHeading />
         <Clock />
       </div>
       <div className="flex items-center gap-4">
-        <ThemeToggle />
-        <div className="flex items-center gap-8">
-          <div className="relative flex items-center gap-4">
+        <div className="hidden sm:block">
+          <ThemeToggle />
+        </div>
+        <div className="flex items-center gap-2 sm:gap-8">
+          <div className="relative flex items-center gap-2 sm:gap-4">
             <ChatButton />
             <NotificationButton />
-            <div className="bg-line-card dark:bg-dark-line absolute -right-4 h-2/3 w-px"></div>
+            <div className="bg-line-card dark:bg-dark-line absolute -right-4 hidden h-2/3 w-px sm:block"></div>
           </div>
 
           <div className="relative" ref={menuRef}>

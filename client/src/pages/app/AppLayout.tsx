@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 
 import { TooltipProvider } from '@radix-ui/react-tooltip';
+import clsx from 'clsx';
 import { Outlet } from 'react-router';
 
 import RouteErrorBoundary from '@/routes/RouteErrorBoundary';
@@ -14,11 +15,15 @@ import Spinner from '@/components/ui/feedback/Spinner';
 
 export default function AppLayout() {
   return (
-    <section className="grid h-dvh grid-cols-[auto_1fr] grid-rows-[auto_1fr]">
+    <section
+      className={clsx(
+        'grid h-dvh grid-cols-1 grid-rows-[auto_1fr] sm:grid-cols-[auto_minmax(0,1fr)]',
+      )}
+    >
       <TooltipProvider>
         <Sidebar />
         <Header />
-        <section className="relative min-h-0 overflow-y-auto p-6">
+        <section className="relative min-h-0 min-w-0 overflow-y-auto p-6">
           <RouteErrorBoundary
             fallback={
               <SectionWrapper>
