@@ -35,14 +35,16 @@ export default function Header() {
       )}
     >
       <div className="flex items-center gap-4">
-        <IconButton
-          icon="menu"
-          label="Navigation menu"
-          shape="square"
-          size="sm"
-          variant="secondary"
-          className="block sm:hidden"
-        />
+        <div className="block sm:hidden">
+          <IconButton
+            icon="menu"
+            label="Navigation menu"
+            shape="square"
+            size="sm"
+            variant="secondary"
+            className="block sm:hidden"
+          />
+        </div>
         <PageHeading />
         <Clock />
       </div>
@@ -57,7 +59,7 @@ export default function Header() {
             <div className="bg-line-card dark:bg-dark-line absolute -right-4 hidden h-2/3 w-px sm:block"></div>
           </div>
 
-          <div className="relative" ref={menuRef}>
+          <div className="sm:relative" ref={menuRef}>
             <UserMenuButton
               onClick={handleToggleOpened}
               userName={userName}

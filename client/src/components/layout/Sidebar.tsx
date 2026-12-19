@@ -22,7 +22,7 @@ export default function Sidebar() {
       <AnimatedLogo isCollapsed={isCollapsed} />
       <Navbar isCollapsed={isCollapsed} />
 
-      <span className="mt-auto self-end">
+      <span className="mt-auto hidden self-end sm:block">
         <IconButton
           icon="chevrons-left"
           label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}

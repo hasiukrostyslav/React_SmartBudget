@@ -21,8 +21,8 @@ export default function MenuNavLink({
   onClick,
 }: MenuNavLinkProps) {
   const className = clsx(
-    `outline-round-sm flex grow w-full items-center gap-3 rounded-xl p-2.5  text-sm`,
-    'hover:bg-hover dark:hover:bg-dark-hover',
+    `outline-round-sm flex grow w-full items-center gap-3 rounded-xl py-5 px-2.5 sm:p-2.5 `,
+    'hover:bg-hover dark:hover:bg-dark-hover text-xl sm:text-sm',
     type === 'setting'
       ? 'text-secondary dark:text-dark-heading dark:hover:text-dark-heading'
       : 'dark:text-dark-danger-text text-danger-text',
@@ -31,7 +31,7 @@ export default function MenuNavLink({
   const children = (
     <>
       <span className="shrink-0">
-        <Icon name={icon} size={18} />
+        <Icon name={icon} size={20} />
       </span>
       <span>{label.replace(label[0], label[0].toUpperCase())}</span>
     </>
