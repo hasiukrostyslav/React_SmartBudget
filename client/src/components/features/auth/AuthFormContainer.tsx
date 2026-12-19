@@ -30,7 +30,7 @@ export default function AuthFormContainer({ children, type }: AuthFormProps) {
       )}
     >
       <div className="landscape-phone:w-full flex w-full items-center justify-between sm:w-auto sm:self-end">
-        <div className="landscape-phone:block max-w-30 sm:hidden">
+        <div className="landscape-phone:block max-w-40 sm:hidden">
           <Logo type="logo" />
         </div>
 
