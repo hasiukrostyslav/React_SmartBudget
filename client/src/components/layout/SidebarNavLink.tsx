@@ -25,16 +25,14 @@ export default function SidebarNavLink({
     <NavLink
       className={({ isActive }) =>
         clsx(
-          `outline-round-sm flex items-center gap-3 rounded-xl text-[15px]`,
+          `outline-round-sm flex items-center gap-3 rounded-xl text-xl sm:text-[15px]`,
           isActive
             ? 'bg-primary text-white'
             : 'text-body hover:bg-hover dark:text-dark-heading dark:hover:bg-dark-hover dark:hover:text-dark-heading',
+          'px-6 py-3.5 transition-[padding] duration-500 ease-in-out sm:py-[0.55rem]',
+          isCollapsed ? 'sm:px-[0.55rem]' : 'sm:px-6',
         )
       }
-      style={{
-        transition: 'padding 0.5s ease-in-out',
-        padding: isCollapsed ? '0.55rem' : '0.55rem 1.5rem',
-      }}
       to={href}
       end
     >

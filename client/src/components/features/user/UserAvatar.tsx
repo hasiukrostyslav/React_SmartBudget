@@ -7,8 +7,7 @@ interface UserAvatarProps {
 
 const SIZES = {
   sm: 'p-2 text-xs',
-  md: 'p-2.5 text-sm',
-  lg: '',
+  md: 'sm:p-2.5 p-3 text-base sm:text-sm ',
 } as const;
 
 export default function UserAvatar({ abbreviation, size }: UserAvatarProps) {

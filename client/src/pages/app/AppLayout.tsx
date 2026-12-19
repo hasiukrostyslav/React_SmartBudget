@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { Outlet } from 'react-router';
 
 import RouteErrorBoundary from '@/routes/RouteErrorBoundary';
+import { useMenu } from '@/hooks/useMenu';
 
 import Header from '@/components/layout/Header';
 import SectionWrapper from '@/components/layout/SectionWrapper';
@@ -14,6 +15,13 @@ import ErrorState from '@/components/ui/feedback/ErrorState';
 import Spinner from '@/components/ui/feedback/Spinner';
 
 export default function AppLayout() {
+  const {
+    menuRef: sidebarRef,
+    isMenuOpened: isSidebarOpened,
+    handleOpen: handleOpenSidebar,
+    handleClose: handleCloseSidebar,
+  } = useMenu();
+
   return (
     <section
       className={clsx(
@@ -21,8 +29,12 @@ export default function AppLayout() {
       )}
     >
       <TooltipProvider>
-        <Sidebar />
-        <Header />
+        <Sidebar
+          ref={sidebarRef}
+          isOpened={isSidebarOpened}
+          onClose={handleCloseSidebar}
+        />
+        <Header onOpenSidebar={handleOpenSidebar} />
         <section className="relative min-h-0 min-w-0 overflow-y-auto p-6">
           <RouteErrorBoundary
             fallback={

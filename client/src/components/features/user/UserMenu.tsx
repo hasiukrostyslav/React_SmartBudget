@@ -17,6 +17,7 @@ interface UserMenuProps {
   userName: string;
   abbreviation: string;
   isMenuOpened: boolean;
+  onClose: () => void;
 }
 
 const NAV_LINKS_CONFIG: {
@@ -33,6 +34,7 @@ export default function UserMenu({
   userName,
   abbreviation,
   isMenuOpened,
+  onClose,
 }: UserMenuProps) {
   const { signOut } = useSignOut();
 
@@ -40,10 +42,10 @@ export default function UserMenu({
     <div
       className={clsx(
         isMenuOpened ? 'flex flex-col' : 'hidden',
-        'bg-card dark:bg-dark-card p-6 sm:p-2.5',
+        'bg-card dark:bg-dark-card px-6 py-6 sm:p-2.5',
         'sm:border-line-card sm:dark:border-dark-line sm:rounded-[14px] sm:border',
-        'absolute top-0 right-0 z-50 origin-top sm:bottom-0 sm:translate-y-1',
-        'h-screen w-full sm:h-auto sm:min-w-max',
+        'absolute top-0 right-0 z-50 origin-top sm:top-full sm:translate-y-1',
+        'shadow-popover h-screen w-full sm:h-auto sm:min-w-max',
       )}
     >
       <div
@@ -67,8 +69,9 @@ export default function UserMenu({
             icon="close"
             label="Close"
             shape="square"
-            size="sm"
+            size="lg"
             variant="secondary"
+            onClick={onClose}
           />
         </div>
       </div>

@@ -12,8 +12,17 @@ import ThemeToggle from '../ui/controls/ThemeToggle';
 import Clock from './Clock';
 import PageHeading from './PageHeading';
 
-export default function Header() {
-  const { menuRef, isMenuOpened, handleToggleOpened } = useMenu();
+interface HeaderProps {
+  onOpenSidebar: () => void;
+}
+
+export default function Header({ onOpenSidebar }: HeaderProps) {
+  const {
+    menuRef: userMenuRef,
+    isMenuOpened: isUserMenuOpened,
+    handleToggleOpened: handleToggleOpenedUserMenu,
+    handleClose: handleCLoseUserMenu,
+  } = useMenu();
   const { session } = useAuth();
   const userName = session?.user?.name ?? '';
 
@@ -43,6 +52,7 @@ export default function Header() {
             size="sm"
             variant="secondary"
             className="block sm:hidden"
+            onClick={onOpenSidebar}
           />
         </div>
         <PageHeading />
@@ -59,16 +69,17 @@ export default function Header() {
             <div className="bg-line-card dark:bg-dark-line absolute -right-4 hidden h-2/3 w-px sm:block"></div>
           </div>
 
-          <div className="sm:relative" ref={menuRef}>
+          <div className="sm:relative" ref={userMenuRef}>
             <UserMenuButton
-              onClick={handleToggleOpened}
+              onClick={handleToggleOpenedUserMenu}
               userName={userName}
               abbreviation={abbreviation}
             />
             <UserMenu
               userName={userName}
               abbreviation={abbreviation}
-              isMenuOpened={isMenuOpened}
+              isMenuOpened={isUserMenuOpened}
+              onClose={handleCLoseUserMenu}
             />
           </div>
         </div>

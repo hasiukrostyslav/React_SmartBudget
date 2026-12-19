@@ -26,6 +26,8 @@ export function useMenu() {
   }, []);
 
   const handleToggleOpened = () => setIsMenuOpened((opened) => !opened);
+  const handleOpen = () => setIsMenuOpened(true);
+  const handleClose = () => setIsMenuOpened(false);
 
-  return { menuRef, isMenuOpened, handleToggleOpened };
+  return { menuRef, isMenuOpened, handleToggleOpened, handleOpen, handleClose };
 }
