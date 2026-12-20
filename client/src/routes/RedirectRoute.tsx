@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router';
 
+import { ROUTES } from '@/lib/constants/routes';
 import { useAuth } from '@/hooks/useAuth';
 
 export default function RedirectRoute() {
@@ -7,7 +8,7 @@ export default function RedirectRoute() {
 
   if (isFetching) return null;
 
-  if (session) return <Navigate to="/dashboard" replace />;
+  if (session) return <Navigate to={ROUTES.DASHBOARD} replace />;
 
-  return <Navigate to="/auth/login" replace />;
+  return <Navigate to={ROUTES.LOGIN} replace />;
 }

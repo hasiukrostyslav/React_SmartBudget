@@ -2,6 +2,7 @@ import clsx from 'clsx';
 
 import type { IconName } from '@/types/types';
 
+import { ROUTES, type AppRoutes } from '@/lib/constants/routes';
 import { useSignOut } from '@/hooks/useSignOut';
 
 import IconButton from '@/components/ui/buttons/IconButton';
@@ -23,10 +24,11 @@ interface UserMenuProps {
 const NAV_LINKS_CONFIG: {
   type: 'setting' | 'logout';
   label: string;
+  href?: AppRoutes;
   icon: IconName;
 }[] = [
-  { type: 'setting', label: 'profile', icon: 'user' },
-  { type: 'setting', label: 'settings', icon: 'tune' },
+  { type: 'setting', label: 'profile', href: ROUTES.PROFILE, icon: 'user' },
+  { type: 'setting', label: 'settings', href: ROUTES.SETTINGS, icon: 'tune' },
   { type: 'logout', label: 'log out', icon: 'log-out' },
 ] as const;
 
@@ -92,7 +94,7 @@ export default function UserMenu({
             <MenuNavLink
               key={el.label}
               icon={el.icon}
-              href={`/${el.label}`}
+              href={el.href}
               label={el.label}
               type={el.type}
             />

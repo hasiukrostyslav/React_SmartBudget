@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 
 import { ThemeProvider } from './context';
+import { ROUTES } from './lib/constants/routes';
 import { lazyPage } from './lib/utils/lazyPage';
 import { shouldRetryQuery } from './lib/utils/queryRetry';
 import AppLayout from './pages/app/AppLayout';
@@ -15,9 +16,6 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import RedirectRoute from './routes/RedirectRoute';
 import RouteErrorBoundary from './routes/RouteErrorBoundary';
 
-// Pages load on demand: the login screen doesn't ship the dashboard, and
-// each dashboard page downloads only when it is first visited. lazyPage
-// reloads once if a chunk fails to load, e.g. after a deploy.
 const ForgotPasswordPage = lazyPage(
   () => import('./pages/auth/ForgotPasswordPage'),
 );
@@ -37,7 +35,6 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: shouldRetryQuery,
-      // Data this fresh is reused on mount and window focus, not refetched.
       staleTime: 30_000,
     },
   },
@@ -51,7 +48,7 @@ export default function App() {
           <RouteErrorBoundary fallback={<ErrorPage />}>
             <Routes>
               <Route
-                path="auth"
+                path={ROUTES.AUTH}
                 element={
                   <GuestRoute>
                     <AuthLayout />
@@ -59,30 +56,33 @@ export default function App() {
                 }
               >
                 <Route index element={<RedirectRoute />} />
-                <Route path="login" element={<LoginPage />} />
-                <Route path="signup" element={<SignUpPage />} />
+                <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+                <Route path={ROUTES.SIGN_UP} element={<SignUpPage />} />
                 <Route
-                  path="forgot-password"
+                  path={ROUTES.FORGOT_PASSWORD}
                   element={<ForgotPasswordPage />}
                 />
               </Route>
               <Route
-                path="/"
+                path={ROUTES.ROOT}
                 element={
                   <ProtectedRoute>
                     <AppLayout />
                   </ProtectedRoute>
                 }
               >
-                <Route path="dashboard" element={<DashboardPage />} />
-                <Route path="transactions" element={<TransactionsPage />} />
-                <Route path="payments" element={<PaymentsPage />} />
-                <Route path="cards" element={<CardsPage />} />
-                <Route path="savings" element={<SavingsPage />} />
-                <Route path="loans" element={<LoansPage />} />
-                <Route path="deposits" element={<DepositsPage />} />
-                <Route path="profile" element={<ProfilePage />} />
-                <Route path="settings" element={<SettingsPage />} />
+                <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
+                <Route
+                  path={ROUTES.TRANSACTIONS}
+                  element={<TransactionsPage />}
+                />
+                <Route path={ROUTES.PAYMENTS} element={<PaymentsPage />} />
+                <Route path={ROUTES.CARDS} element={<CardsPage />} />
+                <Route path={ROUTES.SAVINGS} element={<SavingsPage />} />
+                <Route path={ROUTES.LOANS} element={<LoansPage />} />
+                <Route path={ROUTES.DEPOSITS} element={<DepositsPage />} />
+                <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+                <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
                 <Route index element={<RedirectRoute />} />
               </Route>
               <Route path="*" element={<NotFound />} />

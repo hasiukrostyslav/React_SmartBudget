@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Link } from 'react-router';
 
+import { ROUTES } from '@/lib/constants/routes';
+
 import Logo from './Logo';
 
 interface AnimatedLogoProps {
@@ -9,7 +11,10 @@ interface AnimatedLogoProps {
 
 export default function AnimatedLogo({ isCollapsed }: AnimatedLogoProps) {
   return (
-    <Link className="outline-round-sm flex justify-center" to="/dashboard">
+    <Link
+      className="outline-round-sm flex justify-center"
+      to={ROUTES.DASHBOARD}
+    >
       <AnimatePresence mode="wait">
         <motion.div
           key={isCollapsed ? 'sm' : 'lg'}

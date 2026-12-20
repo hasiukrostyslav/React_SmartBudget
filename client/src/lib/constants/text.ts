@@ -1,3 +1,5 @@
+import { ROUTES } from './routes';
+
 export const METADATA_TEXT = {
   GLOBAL: 'Welcome | SmartBudget',
   FORGOT_PASSWORD: 'Forgot Password | SmartBudget',
@@ -14,7 +16,7 @@ export const AUTH_TEXT = {
     cta: {
       prompt: "Don't have an account?",
       label: 'Create account',
-      href: '/auth/signup',
+      href: ROUTES.SIGN_UP,
     },
   },
   REGISTER: {
@@ -23,7 +25,7 @@ export const AUTH_TEXT = {
     cta: {
       prompt: 'Already have an account?',
       label: 'Sign In',
-      href: '/auth/login',
+      href: ROUTES.LOGIN,
     },
   },
   RESET: {
@@ -33,7 +35,7 @@ export const AUTH_TEXT = {
     cta: {
       prompt: 'Remembered it?',
       label: 'Sign In',
-      href: '/auth/login',
+      href: ROUTES.LOGIN,
     },
   },
 } as const;
