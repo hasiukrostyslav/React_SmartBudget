@@ -16,7 +16,7 @@ export default function SectionWrapper({
       id={id}
       className={clsx(
         'row-span-full flex h-full flex-col items-center justify-center',
-        'bg-card dark:bg-dark-card',
+        'bg-card dark:bg-dark-card p-6',
         'border-line-card dark:border-dark-line rounded-xl border',
         className,
       )}

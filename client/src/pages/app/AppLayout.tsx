@@ -1,9 +1,11 @@
 import { Suspense } from 'react';
 
 import { TooltipProvider } from '@radix-ui/react-tooltip';
+import clsx from 'clsx';
 import { Outlet } from 'react-router';
 
 import RouteErrorBoundary from '@/routes/RouteErrorBoundary';
+import { useMenu } from '@/hooks/useMenu';
 
 import Header from '@/components/layout/Header';
 import SectionWrapper from '@/components/layout/SectionWrapper';
@@ -13,12 +15,27 @@ import ErrorState from '@/components/ui/feedback/ErrorState';
 import Spinner from '@/components/ui/feedback/Spinner';
 
 export default function AppLayout() {
+  const {
+    menuRef: sidebarRef,
+    isMenuOpened: isSidebarOpened,
+    handleOpen: handleOpenSidebar,
+    handleClose: handleCloseSidebar,
+  } = useMenu();
+
   return (
-    <section className="grid h-dvh grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto]">
+    <section
+      className={clsx(
+        'grid h-dvh grid-cols-1 grid-rows-[auto_1fr] sm:grid-cols-[auto_minmax(0,1fr)]',
+      )}
+    >
       <TooltipProvider>
-        <Sidebar />
-        <Header />
-        <section className="relative min-h-0 overflow-y-auto px-7 py-6">
+        <Sidebar
+          ref={sidebarRef}
+          isOpened={isSidebarOpened}
+          onClose={handleCloseSidebar}
+        />
+        <Header onOpenSidebar={handleOpenSidebar} />
+        <section className="relative min-h-0 min-w-0 overflow-y-auto p-6">
           <RouteErrorBoundary
             fallback={
               <SectionWrapper>

@@ -10,11 +10,11 @@ export default function PaymentsPage() {
 
   return (
     <EmptyState page={PAGES.PAYMENTS} header={header} description={description}>
-      <Button size="md" variant="primary">
+      <Button size="cta" variant="primary">
         <Icon name="plus" size={18} />
         {cta.primaryLabel}
       </Button>
-      <Button size="md" variant="secondary">
+      <Button size="cta" variant="secondary">
         <Icon name="document" size={18} />
         {cta.secondaryLabel}
       </Button>

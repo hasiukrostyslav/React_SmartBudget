@@ -8,7 +8,7 @@ interface TooltipProps {
   container?: HTMLElement | null;
 }
 
-const DELAY_DURATION = 300;
+const DELAY_DURATION = 100;
 
 export default function Tooltip({
   children,
@@ -25,7 +25,7 @@ export default function Tooltip({
         <TooltipPrimitive.Portal container={container}>
           <TooltipPrimitive.Content
             side={side}
-            sideOffset={6}
+            sideOffset={14}
             avoidCollisions
             collisionPadding={8}
             className={clsx(

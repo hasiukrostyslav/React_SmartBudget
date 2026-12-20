@@ -10,7 +10,7 @@ export default function DepositsPage() {
 
   return (
     <EmptyState page={PAGES.DEPOSITS} header={header} description={description}>
-      <Button size="md" variant="primary">
+      <Button size="cta" variant="primary">
         <Icon name="plus" size={18} />
         {cta.primaryLabel}
       </Button>

@@ -33,7 +33,9 @@ export default function EmptyState({
           <h2 className="mb-4 text-2xl font-bold">{header}</h2>
           <p className="text-muted dark:text-dark-muted">{description}</p>
         </figcaption>
-        <div className="flex items-center gap-6">{children}</div>
+        <div className="flex w-full flex-col items-center gap-6 sm:w-auto sm:flex-row">
+          {children}
+        </div>
       </figure>
     </SectionWrapper>
   );

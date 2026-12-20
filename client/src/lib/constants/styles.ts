@@ -32,12 +32,14 @@ export const BUTTON_STYLES = {
     md: 'px-4 py-2.25 text-sm rounded-xl',
     lg: 'px-5.5 py-2.5 text-base leading-6 rounded-xl',
     form: 'w-full px-6 py-3.25 text-base leading-6 rounded-xl font-bold',
+    cta: 'w-full sm:w-auto px-6 py-3.25 sm:px-4 sm:py-2.25 text-base sm:text-sm rounded-xl',
   },
   ICON_SIZES: {
     sm: 16,
     md: 18,
     lg: 20,
     form: 24,
+    cta: 20,
   },
 } as const;
 

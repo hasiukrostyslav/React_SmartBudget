@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import type { IconName } from '@/types/types';
 
 import SidebarNavLink from './SidebarNavLink';
@@ -35,7 +37,12 @@ export default function Navbar({ isCollapsed }: NavbarProps) {
         />
       ))}
 
-      <div className="border-line-card dark:border-dark-line flex flex-col gap-3 border-t-2 pt-3">
+      <div
+        className={clsx(
+          'border-line-card dark:border-dark-line flex flex-col gap-3 border-t-2',
+          'mt-3 pt-5 sm:mt-0 sm:pt-3',
+        )}
+      >
         {NAV_LINKS_CONFIG.filter((el) => el.type === 'setting').map((el) => (
           <SidebarNavLink
             key={el.page}
