@@ -85,7 +85,14 @@ export default function App() {
                 <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
                 <Route index element={<RedirectRoute />} />
               </Route>
-              <Route path="*" element={<NotFound />} />
+              <Route
+                path="*"
+                element={
+                  <ProtectedRoute>
+                    <NotFound />
+                  </ProtectedRoute>
+                }
+              />
             </Routes>
           </RouteErrorBoundary>
         </BrowserRouter>
