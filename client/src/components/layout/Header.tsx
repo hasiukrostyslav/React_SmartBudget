@@ -63,7 +63,7 @@ export default function Header({ onOpenSidebar }: HeaderProps) {
           <ThemeToggle />
         </div>
         <div className="flex items-center gap-2 sm:gap-8">
-          <div className="relative flex items-center gap-2 sm:gap-4">
+          <div className="relative flex items-center gap-2 lg:gap-4">
             <ChatButton />
             <NotificationButton />
             <div className="bg-line-card dark:bg-dark-line absolute -right-4 hidden h-2/3 w-px sm:block"></div>
