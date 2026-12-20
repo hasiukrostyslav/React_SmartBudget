@@ -2,6 +2,8 @@ import clsx from 'clsx';
 
 import type { IconName } from '@/types/types';
 
+import { ROUTES, type AppRoutes } from '@/lib/constants/routes';
+
 import SidebarNavLink from './SidebarNavLink';
 
 interface NavbarProps {
@@ -11,17 +13,28 @@ interface NavbarProps {
 const NAV_LINKS_CONFIG: {
   type: 'main' | 'setting';
   page: string;
+  href: AppRoutes;
   icon: IconName;
 }[] = [
-  { type: 'main', page: 'dashboard', icon: 'dashboard' },
-  { type: 'main', page: 'transactions', icon: 'transfer' },
-  { type: 'main', page: 'payments', icon: 'send' },
-  { type: 'main', page: 'cards', icon: 'card' },
-  { type: 'main', page: 'savings', icon: 'target' },
-  { type: 'main', page: 'loans', icon: 'percent' },
-  { type: 'main', page: 'deposits', icon: 'taxes' },
-  { type: 'setting', page: 'profile', icon: 'user' },
-  { type: 'setting', page: 'settings', icon: 'tune' },
+  {
+    type: 'main',
+    page: 'dashboard',
+    href: ROUTES.DASHBOARD,
+    icon: 'dashboard',
+  },
+  {
+    type: 'main',
+    page: 'transactions',
+    href: ROUTES.TRANSACTIONS,
+    icon: 'transfer',
+  },
+  { type: 'main', page: 'payments', href: ROUTES.PAYMENTS, icon: 'send' },
+  { type: 'main', page: 'cards', href: ROUTES.CARDS, icon: 'card' },
+  { type: 'main', page: 'savings', href: ROUTES.SAVINGS, icon: 'target' },
+  { type: 'main', page: 'loans', href: ROUTES.LOANS, icon: 'percent' },
+  { type: 'main', page: 'deposits', href: ROUTES.DEPOSITS, icon: 'taxes' },
+  { type: 'setting', page: 'profile', href: ROUTES.PROFILE, icon: 'user' },
+  { type: 'setting', page: 'settings', href: ROUTES.SETTINGS, icon: 'tune' },
 ] as const;
 
 export default function Navbar({ isCollapsed }: NavbarProps) {
@@ -31,7 +44,7 @@ export default function Navbar({ isCollapsed }: NavbarProps) {
         <SidebarNavLink
           key={el.page}
           icon={el.icon}
-          href={`/${el.page}`}
+          href={el.href}
           label={el.page}
           isCollapsed={isCollapsed}
         />
@@ -47,7 +60,7 @@ export default function Navbar({ isCollapsed }: NavbarProps) {
           <SidebarNavLink
             key={el.page}
             icon={el.icon}
-            href={`/${el.page}`}
+            href={el.href}
             label={el.page}
             isCollapsed={isCollapsed}
           />

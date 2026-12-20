@@ -3,6 +3,8 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import { Link } from 'react-router';
 
+import { ROUTES } from '@/lib/constants/routes';
+
 import IconButton from '../ui/buttons/IconButton';
 import AnimatedLogo from '../ui/logos/AnimatedLogo';
 import Logo from '../ui/logos/Logo';
@@ -30,7 +32,7 @@ export default function Sidebar({ ref, isOpened, onClose }: SidebarProps) {
       )}
     >
       <div className="mb-6 flex items-center justify-between sm:mb-0 sm:block">
-        <Link className="outline-round-sm sm:hidden" to="/dashboard">
+        <Link className="outline-round-sm sm:hidden" to={ROUTES.DASHBOARD}>
           <Logo className="h-9" type="logo" />
         </Link>
         <div className="hidden sm:block">

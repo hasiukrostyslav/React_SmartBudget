@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { Link } from 'react-router';
 
+import { ROUTES } from '@/lib/constants/routes';
 import { AUTH_TEXT } from '@/lib/constants/text';
 import { useModal } from '@/hooks/useModal';
 
@@ -57,7 +58,7 @@ export default function AuthFormContainer({ children, type }: AuthFormProps) {
                 'hover:text-placeholder text-dark-placeholder font-semibold',
                 'flex items-center gap-2 text-sm',
               )}
-              to="/auth/login"
+              to={ROUTES.LOGIN}
             >
               <Icon name="chevron-left" size={20} />
               Back to sign in
