@@ -7,7 +7,8 @@ import {
   useSearchParams,
 } from 'react-router';
 
-import { INPUT_CONFIG } from '@/lib/constants/components';
+import '@/lib/constants/components';
+
 import { createQueryString } from '@/lib/utils/utils';
 
 interface useSearchInputProps {
@@ -99,7 +100,8 @@ export function useSearchInput({
     }
   }, [isUpdateSearchParam, searchParams, location, navigate]);
 
-  const role: keyof typeof INPUT_CONFIG.button.roleIcon = 'clear';
+  // const role: keyof typeof INPUT_CONFIG.button.roleIcon = 'clear';
+  const role = 'clear';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setLocalSearchQuery(e.target.value);

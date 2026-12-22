@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import type { IconName, ItemType } from '@/types/types';
 
-import { BUTTON_CONFIG, MODAL_CONFIG } from '@/lib/constants/components';
+import { MODAL_CONFIG } from '@/lib/constants/components';
 
 import Button from '../buttons/Button';
 import Icon from '../icons/Icon';
@@ -44,12 +44,12 @@ export default function ModalFooter({
         <span className="text-xs">{footerConfig.infoText}</span>
       </div>
       <div className="flex items-center justify-center gap-3">
-        <Button type="button" color="outline" size="sm" onClick={onClose}>
+        <Button type="button" variant="secondary" size="sm" onClick={onClose}>
           Cancel
         </Button>
         <Button
           type="submit"
-          color={footerConfig.buttonColor as keyof typeof BUTTON_CONFIG.color}
+          variant="primary"
           size="sm"
           className="flex items-center gap-1"
           disabled={disabled || isSubmitting}
