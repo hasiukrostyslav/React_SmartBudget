@@ -68,7 +68,10 @@ export default function AuthLayout() {
 
         <div className="grid grid-cols-1 justify-start justify-items-start gap-x-5 gap-y-3 xl:grid-cols-[auto_auto]">
           {APP_FEATURES.map((feature) => (
-            <div className="flex items-center justify-center gap-2">
+            <div
+              key={feature.label}
+              className="flex items-center justify-center gap-2"
+            >
               <div className="bg-on-navy-surface rounded-md p-1.5">
                 <Icon
                   name={feature.icon}

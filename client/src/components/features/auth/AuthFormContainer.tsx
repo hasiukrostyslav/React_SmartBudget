@@ -20,7 +20,7 @@ interface AuthFormProps {
 }
 
 export default function AuthFormContainer({ children, type }: AuthFormProps) {
-  const { modalRef, isOpen, handleClose, handleOpen } = useModal();
+  const { modalRef, handleOpen } = useModal();
   const { header, description, cta } = AUTH_TEXT[type];
 
   return (
