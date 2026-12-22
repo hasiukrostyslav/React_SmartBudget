@@ -18,7 +18,7 @@ export default function ErrorState({ type, children }: ErrorProps) {
       <img
         className="h-42"
         alt="Error"
-        src={`error/${type}-${theme}.png`}
+        src={`/error/${type}-${theme}.png`}
         loading="eager"
       />
       <figcaption className="mt-6 mb-7 text-center">

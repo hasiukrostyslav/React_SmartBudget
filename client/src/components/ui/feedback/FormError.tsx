@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import Icon from '../icons/Icon';
 
 interface FormErrorProps {
@@ -6,7 +8,12 @@ interface FormErrorProps {
 
 export default function FormError({ message }: FormErrorProps) {
   return (
-    <div className="mb-3 flex items-center gap-2 rounded-md bg-red-500/20 px-3 py-2.5 text-red-500">
+    <div
+      className={clsx(
+        'mb-3 flex items-center gap-2 rounded-md px-3 py-2.5',
+        'bg-danger-bg text-danger-text dark:bg-dark-danger-bg dark:text-dark-danger-text',
+      )}
+    >
       <Icon name="error" size={16} />
       <span className="text-xs">{message}</span>
     </div>
